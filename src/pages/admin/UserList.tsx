@@ -12,9 +12,10 @@ import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter,
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
-import { Search, UserPlus, Download, Upload } from "lucide-react";
+import { Search, UserPlus, Download, Upload, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import * as XLSX from "xlsx";
+import { useAuth } from "@/context/AuthContext";
 
 interface UserProfile {
   id: string;
@@ -30,12 +31,15 @@ interface UserProfile {
 }
 
 export default function UserList() {
+  const { isAdmin, user: currentUser } = useAuth();
   const [users, setUsers] = useState<UserProfile[]>([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [resetUser, setResetUser] = useState<UserProfile | null>(null);
   const [newPassword, setNewPassword] = useState("");
   const [resetting, setResetting] = useState(false);
+  const [deleteUser, setDeleteUser] = useState<UserProfile | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     fetchUsers();
@@ -113,6 +117,38 @@ export default function UserList() {
   }
 
   function handleExport() {
+    return doExport();
+  }
+
+  async function handleDeleteUser() {
+    if (!deleteUser) return;
+    setDeleting(true);
+    const { data: { session } } = await supabase.auth.getSession();
+    const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
+    try {
+      const res = await fetch(`https://${projectId}.supabase.co/functions/v1/delete-user`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session?.access_token}`,
+        },
+        body: JSON.stringify({ user_id: deleteUser.id }),
+      });
+      const result = await res.json();
+      if (result.success) {
+        toast.success(`${deleteUser.name} মুছে ফেলা হয়েছে`);
+        setUsers((prev) => prev.filter((u) => u.id !== deleteUser.id));
+        setDeleteUser(null);
+      } else {
+        toast.error(result.error || "Delete failed");
+      }
+    } catch {
+      toast.error("Delete failed");
+    }
+    setDeleting(false);
+  }
+
+  function doExport() {
     const exportData = filtered.map((u, i) => ({
       SL: i + 1,
       Name: u.name,
@@ -311,6 +347,16 @@ export default function UserList() {
                         >
                           RESET PASSWORD
                         </Button>
+                        {isAdmin && user.id !== currentUser?.id && (
+                          <Button
+                            size="sm"
+                            variant="destructive"
+                            className="gap-1"
+                            onClick={() => setDeleteUser(user)}
+                          >
+                            <Trash2 className="h-3.5 w-3.5" /> DELETE
+                          </Button>
+                        )}
                       </div>
                     </TableCell>
                   </TableRow>
@@ -348,6 +394,30 @@ export default function UserList() {
             </Button>
             <Button onClick={handleResetPassword} disabled={resetting || newPassword.length < 6}>
               {resetting ? "Resetting..." : "Reset Password"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Delete User Dialog */}
+      <Dialog open={!!deleteUser} onOpenChange={(open) => !open && setDeleteUser(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Delete User — {deleteUser?.name}</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-2 py-2 text-sm text-muted-foreground">
+            <p>
+              This permanently removes the login, profile, roles and permissions of{" "}
+              <span className="font-medium text-foreground">{deleteUser?.name}</span>. This cannot be undone.
+            </p>
+            <p>
+              Mobile: <span className="font-mono">{deleteUser?.mobile}</span>
+            </p>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setDeleteUser(null)}>Cancel</Button>
+            <Button variant="destructive" onClick={handleDeleteUser} disabled={deleting}>
+              {deleting ? "Deleting..." : "Delete User"}
             </Button>
           </DialogFooter>
         </DialogContent>
