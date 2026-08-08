@@ -347,6 +347,16 @@ export default function UserList() {
                         >
                           RESET PASSWORD
                         </Button>
+                        {isAdmin && user.id !== currentUser?.id && (
+                          <Button
+                            size="sm"
+                            variant="destructive"
+                            className="gap-1"
+                            onClick={() => setDeleteUser(user)}
+                          >
+                            <Trash2 className="h-3.5 w-3.5" /> DELETE
+                          </Button>
+                        )}
                       </div>
                     </TableCell>
                   </TableRow>
