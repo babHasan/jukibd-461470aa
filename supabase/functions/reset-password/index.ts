@@ -39,10 +39,10 @@ Deno.serve(async (req) => {
     const { data: roles } = await supabaseAdmin
       .from("user_roles")
       .select("role")
-      .eq("user_id", caller.id)
-      .eq("role", "admin");
+      .eq("user_id", caller.id);
 
-    if (!roles || roles.length === 0) {
+    const callerRoles = (roles ?? []).map((r: any) => String(r.role));
+    if (!callerRoles.includes("admin") && !callerRoles.includes("super_admin")) {
       throw new Error("Only admins can reset passwords");
     }
 

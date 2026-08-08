@@ -112,7 +112,12 @@ export default function UserList() {
       setResetUser(null);
       setNewPassword("");
     } else {
-      toast.error(result.error || "Reset failed");
+      const msg = String(result.error || "");
+      toast.error(
+        /weak|easy to guess|pwned|leaked/i.test(msg)
+          ? "এই পাসওয়ার্ডটি দুর্বল বা ফাঁস হওয়া — অন্য একটি শক্তিশালী পাসওয়ার্ড দিন"
+          : msg || "Reset failed"
+      );
     }
   }
 
@@ -386,6 +391,9 @@ export default function UserList() {
                 placeholder="Minimum 6 characters"
                 minLength={6}
               />
+              <p className="text-xs text-muted-foreground">
+                Use a strong, unique password (letters + numbers + symbols). Common or leaked passwords are rejected.
+              </p>
             </div>
           </div>
           <DialogFooter>
