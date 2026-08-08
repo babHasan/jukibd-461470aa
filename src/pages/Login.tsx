@@ -33,7 +33,11 @@ export default function Login() {
     const { error } = await signIn(email, password);
     setLoading(false);
     if (error) {
-      toast.error("পাসওয়ার্ড ভুল হয়েছে");
+      toast.error(
+        error.message.toLowerCase().includes("email not confirmed")
+          ? "অ্যাকাউন্টটি এখনো সক্রিয় হয়নি—অ্যাডমিন থেকে পাসওয়ার্ড আবার রিসেট করুন"
+          : "মোবাইল নম্বর বা পাসওয়ার্ড সঠিক নয়"
+      );
     } else {
       navigate("/");
     }
