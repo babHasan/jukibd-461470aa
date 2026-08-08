@@ -117,7 +117,6 @@ export default function UserList() {
   }
 
   function handleExport() {
-    // eslint-disable-next-line
     const exportData = filtered.map((u, i) => ({
       SL: i + 1,
       Name: u.name,
