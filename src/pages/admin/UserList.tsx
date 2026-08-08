@@ -117,6 +117,38 @@ export default function UserList() {
   }
 
   function handleExport() {
+    return doExport();
+  }
+
+  async function handleDeleteUser() {
+    if (!deleteUser) return;
+    setDeleting(true);
+    const { data: { session } } = await supabase.auth.getSession();
+    const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
+    try {
+      const res = await fetch(`https://${projectId}.supabase.co/functions/v1/delete-user`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session?.access_token}`,
+        },
+        body: JSON.stringify({ user_id: deleteUser.id }),
+      });
+      const result = await res.json();
+      if (result.success) {
+        toast.success(`${deleteUser.name} মুছে ফেলা হয়েছে`);
+        setUsers((prev) => prev.filter((u) => u.id !== deleteUser.id));
+        setDeleteUser(null);
+      } else {
+        toast.error(result.error || "Delete failed");
+      }
+    } catch {
+      toast.error("Delete failed");
+    }
+    setDeleting(false);
+  }
+
+  function doExport() {
     const exportData = filtered.map((u, i) => ({
       SL: i + 1,
       Name: u.name,
