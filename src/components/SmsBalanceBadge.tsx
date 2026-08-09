@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { MessageSquare, Loader2 } from "lucide-react";
+import { MessageSquare, Loader2, Plus } from "lucide-react";
 
 export function SmsBalanceBadge() {
   const [balance, setBalance] = useState<number | null>(null);
@@ -28,10 +29,11 @@ export function SmsBalanceBadge() {
   const low = balance !== null && balance < 50;
 
   return (
+    <div className="hidden sm:inline-flex items-center">
     <button
       onClick={load}
       title="SMS ব্যালেন্স (রিফ্রেশ করতে ক্লিক করুন)"
-      className={`hidden sm:inline-flex items-center gap-1.5 rounded-md border px-2.5 h-8 sm:h-10 text-xs font-medium transition-colors ${
+      className={`inline-flex items-center gap-1.5 rounded-l-md border border-r-0 px-2.5 h-8 sm:h-10 text-xs font-medium transition-colors ${
         low
           ? "border-destructive/40 bg-destructive/10 text-destructive"
           : "border-border bg-muted/40 text-muted-foreground hover:bg-muted"
@@ -49,5 +51,18 @@ export function SmsBalanceBadge() {
         </span>
       </span>
     </button>
+      <Link
+        to="/sms-settings#recharge"
+        title="SMS রিচার্জ"
+        aria-label="SMS রিচার্জ"
+        className={`inline-flex items-center justify-center rounded-r-md border px-1.5 h-8 sm:h-10 transition-colors ${
+          low
+            ? "border-destructive/40 bg-destructive/10 text-destructive hover:bg-destructive/20"
+            : "border-border bg-muted/40 text-muted-foreground hover:bg-muted"
+        }`}
+      >
+        <Plus className="h-3.5 w-3.5" />
+      </Link>
+    </div>
   );
 }
