@@ -28,6 +28,12 @@ const paymentMethods = ["bKash", "Nagad", "Rocket", "Bank", "Cash", "Other"];
 export function SmsRecharge() {
   const [rows, setRows] = useState<Recharge[]>([]);
   const [saving, setSaving] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [bkash, setBkash] = useState({
+    amount: "",
+    trxid: "",
+    submitting: false,
+  });
   const [form, setForm] = useState({
     recharge_date: new Date().toISOString().slice(0, 10),
     amount: "",
