@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { Wallet, Plus, ExternalLink, Trash2 } from "lucide-react";
 
 export const RECHARGE_PORTAL_URL = "https://login.bulksmsbd.net/recharge";
+export const SMS_RATE = 0.33;
 
 interface Recharge {
   id: string;
@@ -141,9 +142,18 @@ export function SmsRecharge() {
               min="0"
               step="0.01"
               value={form.amount}
-              onChange={(e) => setForm({ ...form, amount: e.target.value })}
+              onChange={(e) => {
+                const v = e.target.value;
+                const n = Number(v);
+                setForm({
+                  ...form,
+                  amount: v,
+                  sms_count: v && n > 0 ? String(Math.floor(n / SMS_RATE)) : "",
+                });
+              }}
               placeholder="যেমন 1000"
             />
+            <p className="text-xs text-muted-foreground">রেট: প্রতি SMS ৳{SMS_RATE}</p>
           </div>
           <div className="space-y-2">
             <Label className="text-sm font-semibold">SMS সংখ্যা</Label>
@@ -154,6 +164,7 @@ export function SmsRecharge() {
               onChange={(e) => setForm({ ...form, sms_count: e.target.value })}
               placeholder="যেমন 3000"
             />
+            <p className="text-xs text-muted-foreground">টাকার পরিমাণ থেকে অটো হিসাব (এডিট করা যাবে)</p>
           </div>
           <div className="space-y-2">
             <Label className="text-sm font-semibold">পেমেন্ট মেথড</Label>
