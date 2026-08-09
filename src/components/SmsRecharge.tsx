@@ -6,9 +6,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { toast } from "sonner";
-import { Wallet, Plus, ExternalLink, Trash2 } from "lucide-react";
+import { Wallet, Plus, ExternalLink, Trash2, Smartphone, Info, Copy, Check } from "lucide-react";
 
 export const RECHARGE_PORTAL_URL = "https://login.bulksmsbd.net/recharge";
+export const BKASH_PAYMENT_NUMBER = "01718703337";
 export const SMS_RATE = 0.33;
 
 interface Recharge {
