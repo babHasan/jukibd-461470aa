@@ -823,6 +823,48 @@ export type Database = {
         }
         Relationships: []
       }
+      sms_recharges: {
+        Row: {
+          amount: number
+          created_at: string
+          created_by: string | null
+          created_by_name: string
+          id: string
+          payment_method: string
+          recharge_date: string
+          reference_no: string
+          remarks: string
+          sms_count: number
+          updated_at: string
+        }
+        Insert: {
+          amount?: number
+          created_at?: string
+          created_by?: string | null
+          created_by_name?: string
+          id?: string
+          payment_method?: string
+          recharge_date?: string
+          reference_no?: string
+          remarks?: string
+          sms_count?: number
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          created_by?: string | null
+          created_by_name?: string
+          id?: string
+          payment_method?: string
+          recharge_date?: string
+          reference_no?: string
+          remarks?: string
+          sms_count?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       sms_templates: {
         Row: {
           created_at: string

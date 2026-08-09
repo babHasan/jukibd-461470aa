@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { toast } from "sonner";
 import { MessageSquare, Save, History, Key, Settings } from "lucide-react";
+import { SmsRecharge } from "@/components/SmsRecharge";
 
 interface SmsTemplate {
   id: string;
@@ -193,6 +194,8 @@ export default function SmsSettings() {
         </Card>
 
         {/* Templates */}
+        <SmsRecharge />
+
         <div className="grid gap-4">
           {templates.map((t) => (
             <Card key={t.id}>
