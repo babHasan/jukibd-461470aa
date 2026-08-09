@@ -107,22 +107,14 @@ export function SmsRecharge() {
     }
   }
 
-  async function handleBkashSubmit(e: React.FormEvent) {
+  async function handleBkashPay(e: React.FormEvent) {
     e.preventDefault();
-    const amount = Number(bkash.amount);
-    if (!amount || amount <= 0) {
-      toast.error("টাকার পরিমাণ দিন");
+    const amount = Number(bkashAmount);
+    if (!amount || amount < 50) {
+      toast.error("সর্বনিম্ন ৫০ টাকা দিন");
       return;
     }
-    if (amount < 50) {
-      toast.error("সর্বনিম্ন ৫০ টাকা রিচার্জ করতে হবে");
-      return;
-    }
-    if (!bkash.trxid.trim()) {
-      toast.error("bKash TrxID দিন");
-      return;
-    }
-    setBkash((s) => ({ ...s, submitting: true }));
+    setBkashSaving(true);
     const { data: userRes } = await supabase.auth.getUser();
     const uid = userRes.user?.id ?? null;
     let name = "";
@@ -133,32 +125,28 @@ export function SmsRecharge() {
     const { error } = await supabase.from("sms_recharges").insert({
       recharge_date: new Date().toISOString().slice(0, 10),
       amount,
-      sms_count: Math.floor(amount / SMS_RATE),
+      sms_count: Math.floor(amount / RATE_NON_MASKING),
       payment_method: "bKash",
-      reference_no: bkash.trxid.trim(),
-      remarks: `bKash payment to ${BKASH_PAYMENT_NUMBER}`,
+      reference_no: "",
+      remarks: `bKash gateway (payable ৳${(amount * (1 + BKASH_CHARGE_PCT / 100)).toFixed(2)}) — Pending`,
       created_by: uid,
       created_by_name: name,
     });
     if (error) {
       toast.error("রিচার্জ রেকর্ড সেভ ব্যর্থ: " + error.message);
     } else {
-      toast.success("bKash রিচার্জ রেকর্ড যোগ হয়েছে");
-      setBkash({ amount: "", trxid: "", submitting: false });
+      toast.success("bKash পেমেন্ট পেজ খোলা হচ্ছে...");
+      window.open(BKASH_GATEWAY_URL, "_blank", "noopener,noreferrer");
+      setBkashAmount("");
       fetchRows();
     }
-    setBkash((s) => ({ ...s, submitting: false }));
-  }
-
-  function copyNumber() {
-    navigator.clipboard.writeText(BKASH_PAYMENT_NUMBER);
-    setCopied(true);
-    toast.success("নম্বর কপি হয়েছে");
-    setTimeout(() => setCopied(false), 2000);
+    setBkashSaving(false);
   }
 
   const totalAmount = rows.reduce((s, r) => s + Number(r.amount || 0), 0);
   const totalSms = rows.reduce((s, r) => s + Number(r.sms_count || 0), 0);
+  const bkashNum = Number(bkashAmount) || 0;
+  const payable = bkashNum > 0 ? bkashNum * (1 + BKASH_CHARGE_PCT / 100) : 0;
 
   return (
     <Card id="recharge">
