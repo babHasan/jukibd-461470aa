@@ -21,7 +21,7 @@ export function SmsBalanceBadge() {
 
   useEffect(() => {
     load();
-    const id = setInterval(load, 5 * 60 * 1000);
+    const id = setInterval(load, 60 * 1000);
     return () => clearInterval(id);
   }, []);
 
