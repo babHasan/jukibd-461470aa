@@ -2,6 +2,7 @@ import { useEffect, useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useRepairs } from "@/context/RepairContext";
 import { KpiCards } from "@/components/KpiCards";
+import { SmsBalanceCard } from "@/components/SmsBalanceCard";
 import { AppLayout } from "@/components/AppLayout";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
