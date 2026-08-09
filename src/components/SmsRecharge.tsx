@@ -6,14 +6,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { toast } from "sonner";
-import { Wallet, Plus, ExternalLink, Trash2, Info } from "lucide-react";
+import { Wallet, Plus, ExternalLink, Trash2, Smartphone, Info, Copy, Check } from "lucide-react";
 
 export const RECHARGE_PORTAL_URL = "https://login.bulksmsbd.net/recharge";
-export const BKASH_GATEWAY_URL = "https://bulksmsbd.net/bkash/newindex";
+export const BKASH_PAYMENT_NUMBER = "01718703337";
 export const SMS_RATE = 0.33;
-export const BKASH_CHARGE_PCT = 1.5;
-export const RATE_NON_MASKING = 0.35;
-export const RATE_MASKING = 0.55;
 
 interface Recharge {
   id: string;
@@ -31,8 +28,12 @@ const paymentMethods = ["bKash", "Nagad", "Rocket", "Bank", "Cash", "Other"];
 export function SmsRecharge() {
   const [rows, setRows] = useState<Recharge[]>([]);
   const [saving, setSaving] = useState(false);
-  const [bkashAmount, setBkashAmount] = useState("");
-  const [bkashSaving, setBkashSaving] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [bkash, setBkash] = useState({
+    amount: "",
+    trxid: "",
+    submitting: false,
+  });
   const [form, setForm] = useState({
     recharge_date: new Date().toISOString().slice(0, 10),
     amount: "",
@@ -107,14 +108,22 @@ export function SmsRecharge() {
     }
   }
 
-  async function handleBkashPay(e: React.FormEvent) {
+  async function handleBkashSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const amount = Number(bkashAmount);
-    if (!amount || amount < 50) {
-      toast.error("সর্বনিম্ন ৫০ টাকা দিন");
+    const amount = Number(bkash.amount);
+    if (!amount || amount <= 0) {
+      toast.error("টাকার পরিমাণ দিন");
       return;
     }
-    setBkashSaving(true);
+    if (amount < 50) {
+      toast.error("সর্বনিম্ন ৫০ টাকা রিচার্জ করতে হবে");
+      return;
+    }
+    if (!bkash.trxid.trim()) {
+      toast.error("bKash TrxID দিন");
+      return;
+    }
+    setBkash((s) => ({ ...s, submitting: true }));
     const { data: userRes } = await supabase.auth.getUser();
     const uid = userRes.user?.id ?? null;
     let name = "";
@@ -125,28 +134,32 @@ export function SmsRecharge() {
     const { error } = await supabase.from("sms_recharges").insert({
       recharge_date: new Date().toISOString().slice(0, 10),
       amount,
-      sms_count: Math.floor(amount / RATE_NON_MASKING),
+      sms_count: Math.floor(amount / SMS_RATE),
       payment_method: "bKash",
-      reference_no: "",
-      remarks: `bKash gateway (payable ৳${(amount * (1 + BKASH_CHARGE_PCT / 100)).toFixed(2)}) — Pending`,
+      reference_no: bkash.trxid.trim(),
+      remarks: `bKash payment to ${BKASH_PAYMENT_NUMBER}`,
       created_by: uid,
       created_by_name: name,
     });
     if (error) {
       toast.error("রিচার্জ রেকর্ড সেভ ব্যর্থ: " + error.message);
     } else {
-      toast.success("bKash পেমেন্ট পেজ খোলা হচ্ছে...");
-      window.open(BKASH_GATEWAY_URL, "_blank", "noopener,noreferrer");
-      setBkashAmount("");
+      toast.success("bKash রিচার্জ রেকর্ড যোগ হয়েছে");
+      setBkash({ amount: "", trxid: "", submitting: false });
       fetchRows();
     }
-    setBkashSaving(false);
+    setBkash((s) => ({ ...s, submitting: false }));
+  }
+
+  function copyNumber() {
+    navigator.clipboard.writeText(BKASH_PAYMENT_NUMBER);
+    setCopied(true);
+    toast.success("নম্বর কপি হয়েছে");
+    setTimeout(() => setCopied(false), 2000);
   }
 
   const totalAmount = rows.reduce((s, r) => s + Number(r.amount || 0), 0);
   const totalSms = rows.reduce((s, r) => s + Number(r.sms_count || 0), 0);
-  const bkashNum = Number(bkashAmount) || 0;
-  const payable = bkashNum > 0 ? bkashNum * (1 + BKASH_CHARGE_PCT / 100) : 0;
 
   return (
     <Card id="recharge">
@@ -170,64 +183,77 @@ export function SmsRecharge() {
         </div>
       </CardHeader>
       <CardContent className="space-y-5">
-        {/* bKash gateway (BulkSMSBD) */}
+        {/* bKash quick payment */}
         <Card className="border-pink-200 bg-gradient-to-br from-pink-50 to-rose-50 dark:border-pink-900/40 dark:from-pink-950/30 dark:to-rose-950/20">
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center gap-2 text-pink-700 dark:text-pink-300">
-              bKash Payment
+              <Smartphone className="h-4 w-4" />
+              bKash পেমেন্ট
             </CardTitle>
             <CardDescription className="text-xs text-pink-700/80 dark:text-pink-300/80">
-              BulkSMSBD bKash গেটওয়ে — টাকার পরিমাণ দিন, Pay চাপলে bKash চেকআউট খুলবে
+              নিচের নম্বরে Send Money করুন, তারপর TrxID জমা দিন
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <form onSubmit={handleBkashPay} className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] items-center gap-2">
-                <Label className="text-sm font-semibold sm:text-right">bKash Amount *</Label>
-                <div className="space-y-1">
-                  <Input
-                    type="number"
-                    min="50"
-                    step="1"
-                    value={bkashAmount}
-                    onChange={(e) => setBkashAmount(e.target.value)}
-                    placeholder="Enter Recharge Amount"
-                    className="bg-emerald-50/70 dark:bg-emerald-950/20"
-                  />
-                  <p className="text-xs font-medium text-destructive">bKash Charge: {BKASH_CHARGE_PCT}%</p>
-                </div>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 rounded-lg border border-pink-100 bg-white/70 dark:bg-background/60 p-4">
+              <div className="flex-1 space-y-1">
+                <p className="text-xs text-muted-foreground flex items-center gap-1">
+                  <Info className="h-3 w-3" />
+                  bKash Payment Number
+                </p>
+                <p className="text-lg font-bold tracking-wide">{BKASH_PAYMENT_NUMBER}</p>
+                <p className="text-xs text-muted-foreground">সর্বনিম্ন ৫০ টাকা</p>
               </div>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={copyNumber}
+                className="shrink-0 border-pink-200 hover:bg-pink-100 dark:hover:bg-pink-900/40"
+              >
+                {copied ? <Check className="h-4 w-4 mr-1" /> : <Copy className="h-4 w-4 mr-1" />}
+                {copied ? "কপি হয়েছে" : "নম্বর কপি করুন"}
+              </Button>
+            </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] items-center gap-2">
-                <Label className="text-sm sm:text-right">Estimated SMS Non Masking</Label>
-                <Input readOnly value={bkashNum > 0 ? Math.floor(bkashNum / RATE_NON_MASKING) : 0} className="bg-muted/50" />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] items-center gap-2">
-                <Label className="text-sm sm:text-right">Estimated SMS Masking</Label>
-                <Input readOnly value={bkashNum > 0 ? Math.floor(bkashNum / RATE_MASKING) : 0} className="bg-muted/50" />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] items-center gap-2">
-                <Label className="text-sm sm:text-right">Final Payable Amount</Label>
+            <form onSubmit={handleBkashSubmit} className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+              <div className="space-y-2">
+                <Label className="text-sm font-semibold">টাকার পরিমাণ</Label>
                 <Input
-                  readOnly
-                  value={payable > 0 ? payable.toFixed(2) : 0}
-                  className="bg-emerald-50/70 dark:bg-emerald-950/20 font-semibold text-emerald-700 dark:text-emerald-400"
+                  type="number"
+                  min="50"
+                  step="1"
+                  value={bkash.amount}
+                  onChange={(e) => setBkash({ ...bkash, amount: e.target.value })}
+                  placeholder="যেমন 500"
                 />
               </div>
-
-              <div className="sm:pl-[228px] space-y-2">
-                <Button type="submit" disabled={bkashSaving} className="bg-pink-600 hover:bg-pink-700 text-white">
-                  <ExternalLink className="h-4 w-4 mr-1" />
-                  {bkashSaving ? "অপেক্ষা করুন..." : "Pay"}
-                </Button>
-                <p className="text-xs text-muted-foreground flex items-start gap-1">
-                  <Info className="h-3 w-3 mt-0.5 shrink-0" />
-                  Pay চাপলে রিচার্জটি Pending হিসেবে লগ হবে এবং BulkSMSBD-এর bKash পেজ খুলবে। পেমেন্ট শেষে TrxID নিচের রেকর্ডে যোগ করুন।
-                </p>
+              <div className="space-y-2">
+                <Label className="text-sm font-semibold">bKash TrxID</Label>
+                <Input
+                  value={bkash.trxid}
+                  onChange={(e) => setBkash({ ...bkash, trxid: e.target.value })}
+                  placeholder="ট্রানজেকশন আইডি"
+                />
               </div>
+              <Button
+                type="submit"
+                disabled={bkash.submitting}
+                className="bg-pink-600 hover:bg-pink-700 text-white"
+              >
+                <Plus className="h-4 w-4 mr-1" />
+                {bkash.submitting ? "সেভ হচ্ছে..." : "Submit"}
+              </Button>
             </form>
+            {bkash.amount && Number(bkash.amount) >= 50 && (
+              <p className="text-xs text-muted-foreground">
+                অনুমানিত SMS: {" "}
+                <span className="font-semibold text-foreground">
+                  {Math.floor(Number(bkash.amount) / SMS_RATE).toLocaleString("en-US")}টি
+                </span>{" "}
+                (@ ৳{SMS_RATE}/SMS)
+              </p>
+            )}
           </CardContent>
         </Card>
 
