@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { Wallet, Plus, ExternalLink, Trash2 } from "lucide-react";
 
 export const RECHARGE_PORTAL_URL = "https://login.bulksmsbd.net/recharge";
+export const SMS_RATE = 0.33;
 
 interface Recharge {
   id: string;
