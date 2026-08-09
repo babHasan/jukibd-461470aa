@@ -6,11 +6,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { toast } from "sonner";
-import { Wallet, Plus, ExternalLink, Trash2, Smartphone, Info, Copy, Check } from "lucide-react";
+import { Wallet, Plus, ExternalLink, Trash2, Info } from "lucide-react";
 
 export const RECHARGE_PORTAL_URL = "https://login.bulksmsbd.net/recharge";
-export const BKASH_PAYMENT_NUMBER = "01718703337";
+export const BKASH_GATEWAY_URL = "https://bulksmsbd.net/bkash/newindex";
 export const SMS_RATE = 0.33;
+export const BKASH_CHARGE_PCT = 1.5;
+export const RATE_NON_MASKING = 0.35;
+export const RATE_MASKING = 0.55;
 
 interface Recharge {
   id: string;
@@ -28,12 +31,8 @@ const paymentMethods = ["bKash", "Nagad", "Rocket", "Bank", "Cash", "Other"];
 export function SmsRecharge() {
   const [rows, setRows] = useState<Recharge[]>([]);
   const [saving, setSaving] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [bkash, setBkash] = useState({
-    amount: "",
-    trxid: "",
-    submitting: false,
-  });
+  const [bkashAmount, setBkashAmount] = useState("");
+  const [bkashSaving, setBkashSaving] = useState(false);
   const [form, setForm] = useState({
     recharge_date: new Date().toISOString().slice(0, 10),
     amount: "",
