@@ -27,30 +27,37 @@ export function SmsBalanceBadge() {
   }, []);
 
   const low = balance !== null && balance < 50;
+  const perSmsPrice = 0.33;
+  const estimatedSms = balance !== null ? Math.floor(balance / perSmsPrice) : null;
 
   return (
     <div className="hidden sm:inline-flex items-center">
-    <button
-      onClick={load}
-      title="SMS ব্যালেন্স (রিফ্রেশ করতে ক্লিক করুন)"
-      className={`inline-flex items-center gap-1.5 rounded-l-md border border-r-0 px-2.5 h-8 sm:h-10 text-xs font-medium transition-colors ${
-        low
-          ? "border-destructive/40 bg-destructive/10 text-destructive"
-          : "border-border bg-muted/40 text-muted-foreground hover:bg-muted"
-      }`}
-    >
-      {loading ? (
-        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-      ) : (
-        <MessageSquare className="h-3.5 w-3.5" />
-      )}
-      <span>
-        SMS:{" "}
-        <span className="font-semibold text-foreground">
-          {error ? "—" : balance !== null ? balance.toLocaleString("en-US", { maximumFractionDigits: 2 }) : "..."}
+      <button
+        onClick={load}
+        title="SMS ব্যালেন্স (রিফ্রেশ করতে ক্লিক করুন)"
+        className={`inline-flex items-center gap-1.5 rounded-l-md border border-r-0 px-2.5 h-8 sm:h-10 text-xs font-medium transition-colors ${
+          low
+            ? "border-destructive/40 bg-destructive/10 text-destructive"
+            : "border-border bg-muted/40 text-muted-foreground hover:bg-muted"
+        }`}
+      >
+        {loading ? (
+          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+        ) : (
+          <MessageSquare className="h-3.5 w-3.5" />
+        )}
+        <span>
+          ৳{" "}
+          <span className="font-semibold text-foreground">
+            {error ? "—" : balance !== null ? balance.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "..."}
+          </span>
+          {estimatedSms !== null && (
+            <span className="ml-1 text-[10px] text-muted-foreground">
+              (~{estimatedSms.toLocaleString("en-US")} SMS)
+            </span>
+          )}
         </span>
-      </span>
-    </button>
+      </button>
       <Link
         to="/sms-settings#recharge"
         title="SMS রিচার্জ"
