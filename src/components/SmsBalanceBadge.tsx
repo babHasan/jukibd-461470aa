@@ -32,7 +32,7 @@ Please think step-by-step in order to resolve it.
 Edge function returned 401: Error, {"error":"Unauthorized","details":"Auth session missing!"}
 
 {
-  "timestamp": 1786442831119,
+  "timestamp": 1786443015442,
   "error_type": "RUNTIME_ERROR",
   "filename": "supabase/functions/sms-balance/index.ts",
   "lineno": 0,
