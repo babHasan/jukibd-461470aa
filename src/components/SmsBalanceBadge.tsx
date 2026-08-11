@@ -25,7 +25,7 @@ export function SmsBalanceBadge() {
           setError(true);
           console.error(`'''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                             
-                                            this card no need`);
+                                            first loading show job 1528, after show second photo (sms) then show 3rd photo 500 job`);
         }
         setError(true);
       } else {
