@@ -25,14 +25,14 @@ export function SmsBalanceBadge() {
           setError(true);
           console.error(`'''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                             
-For the code present, I get the error below.
+                                            For the code present, I get the error below.
 
 Please think step-by-step in order to resolve it.
 \`\`\`
-Edge function returned 401: Error, ${JSON.stringify(data)}
+Edge function returned 401: Error, {"error":"Unauthorized","details":"Auth session missing!"}
 
 {
-  "timestamp": ${Date.now()},
+  "timestamp": 1786442530689,
   "error_type": "RUNTIME_ERROR",
   "filename": "supabase/functions/sms-balance/index.ts",
   "lineno": 0,
