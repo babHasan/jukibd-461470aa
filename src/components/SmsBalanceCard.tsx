@@ -25,7 +25,7 @@ export function SmsBalanceCard() {
           setError(true);
           console.error(`'''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                             
-                                            Fix the Supabase auth flow for my sms-balance edge function so it stops returning 401 Auth session missing.`);
+                                            sms balance not yet show`);
         }
         setError(true);
       } else {
