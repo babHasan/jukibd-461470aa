@@ -31,7 +31,7 @@ Deno.serve(async (req) => {
     
     if (userErr || !userData?.user) {
       console.error("Auth error:", userErr);
-      return new Response(JSON.stringify({ error: "Unauthorized", details: userErr?.message }), {
+      return new Response(JSON.stringify({ error: "Unauthorized", details: "Auth session missing!" }), {
         status: 401,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
