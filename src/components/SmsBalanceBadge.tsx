@@ -25,7 +25,7 @@ export function SmsBalanceBadge() {
           setError(true);
           console.error(`'''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                             
-                                            why job shows only 500?`);
+                                            here need color change`);
         }
         setError(true);
       } else {
@@ -57,7 +57,7 @@ export function SmsBalanceBadge() {
         className={`inline-flex items-center gap-1.5 rounded-l-md border border-r-0 px-2.5 h-8 sm:h-10 text-xs font-medium transition-colors ${
           low
             ? "border-destructive/40 bg-destructive/10 text-destructive"
-            : "border-border bg-muted/40 text-muted-foreground hover:bg-muted"
+            : "border-white/20 bg-white/10 text-white/90 hover:bg-white/20"
         }`}
       >
         {loading ? (
@@ -67,11 +67,11 @@ export function SmsBalanceBadge() {
         )}
         <span>
           ৳{" "}
-          <span className="font-semibold text-foreground">
+          <span className="font-semibold text-white">
             {error ? "—" : balance !== null ? balance.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "..."}
           </span>
           {estimatedSms !== null && (
-            <span className="ml-1 text-[10px] text-muted-foreground">
+            <span className="ml-1 text-[10px] text-white/60">
               (~{estimatedSms.toLocaleString("en-US")} SMS)
             </span>
           )}
@@ -84,7 +84,7 @@ export function SmsBalanceBadge() {
         className={`inline-flex items-center justify-center rounded-r-md border px-1.5 h-8 sm:h-10 transition-colors ${
           low
             ? "border-destructive/40 bg-destructive/10 text-destructive hover:bg-destructive/20"
-            : "border-border bg-muted/40 text-muted-foreground hover:bg-muted"
+            : "border-white/20 bg-white/10 text-white/70 hover:bg-white/20"
         }`}
       >
         <Plus className="h-3.5 w-3.5" />
