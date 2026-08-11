@@ -58,7 +58,8 @@ interface JobDetail {
 export default function JobDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { isAdmin } = useAuth();
+  const { isAdmin, permissions } = useAuth();
+  const canDeleteJob = isAdmin || permissions.includes("Job Delete");
   const [job, setJob] = useState<JobDetail | null>(null);
   const [customerMobile, setCustomerMobile] = useState("");
   const [loading, setLoading] = useState(true);
@@ -229,7 +230,7 @@ export default function JobDetailPage() {
               <Printer className="h-3 w-3" />
               Print
             </Button>
-            {isAdmin && (
+            {canDeleteJob && (
               <AlertDialog>
                 <AlertDialogTrigger asChild>
                   <Button size="sm" variant="destructive" className="gap-1">
