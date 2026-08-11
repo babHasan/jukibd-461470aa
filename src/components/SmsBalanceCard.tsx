@@ -9,16 +9,29 @@ export function SmsBalanceCard() {
   const [error, setError] = useState(false);
 
   async function load() {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) {
+      setLoading(false);
+      return;
+    }
+
     setLoading(true);
     setError(false);
-    const { data, error } = await supabase.functions.invoke("sms-balance");
-    if (error || data?.balance == null) {
+    try {
+      const { data, error } = await supabase.functions.invoke("sms-balance");
+      if (error || data?.error || data?.balance == null) {
+        console.error("SMS balance error:", error || data?.error);
+        setError(true);
+      } else {
+        setBalance(Number(data.balance));
+      }
+    } catch (err) {
+      console.error("SMS balance fetch failed:", err);
       setError(true);
-    } else {
-      setBalance(Number(data.balance));
     }
     setLoading(false);
   }
+
 
   useEffect(() => {
     load();
