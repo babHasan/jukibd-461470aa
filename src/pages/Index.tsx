@@ -203,12 +203,9 @@ const Index = () => {
   return (
     <AppLayout>
       <div className="space-y-6">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 sm:gap-6">
-          <div className="lg:col-span-3">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6">
+          <div className="w-full">
             <KpiCards jobs={jobs} />
-          </div>
-          <div className="lg:col-span-1">
-            <SmsBalanceCard />
           </div>
         </div>
 

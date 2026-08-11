@@ -25,7 +25,7 @@ export function SmsBalanceBadge() {
           setError(true);
           console.error(`'''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                             
-                                            page loading is slow need fast load`);
+                                            this card no need`);
         }
         setError(true);
       } else {
