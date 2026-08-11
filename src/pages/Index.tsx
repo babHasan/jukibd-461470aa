@@ -101,18 +101,21 @@ const Index = () => {
   const [pageSize, setPageSize] = useState(25);
 
   async function fetchJobs() {
-    const { data, error } = await supabase
-      .from("jobs")
-      .select("*, clients(contact_number, company_name)")
-      .order("created_at", { ascending: false })
-      .limit(500); // Optimization: Limit initial fetch for faster loading
-
-    if (error || !data) {
-      console.error("Fetch jobs error:", error);
-      return;
+    const pageSize = 1000;
+    let from = 0;
+    const all: any[] = [];
+    while (true) {
+      const { data, error } = await supabase
+        .from("jobs")
+        .select("*, clients(contact_number, company_name)")
+        .order("created_at", { ascending: false })
+        .range(from, from + pageSize - 1);
+      if (error || !data) break;
+      all.push(...data);
+      if (data.length < pageSize) break;
+      from += pageSize;
     }
-
-    setJobs(data.map((j: any) => ({
+    setJobs(all.map((j: any) => ({
       ...j,
       customer_mobile: j.clients?.contact_number || "",
       company_name: j.clients?.company_name || "",
