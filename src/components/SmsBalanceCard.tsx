@@ -44,15 +44,24 @@ export function SmsBalanceCard() {
   const low = balance !== null && balance < 50;
 
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 p-5 sm:p-6 shadow-lg">
+    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 p-5 sm:p-6 shadow-lg h-full">
       <div className="absolute -right-6 -top-6 h-28 w-28 rounded-full bg-white/10 blur-xl" />
-      <div className="relative z-10 flex items-start justify-between">
+      <div className="relative z-10 flex flex-col h-full justify-between">
         <div>
-          <div className="flex items-center gap-2 text-white/80">
-            <MessageSquare className="h-4 w-4" />
-            <span className="text-sm font-medium">SMS Balance</span>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2 text-white/80">
+              <MessageSquare className="h-4 w-4" />
+              <span className="text-sm font-medium">SMS Balance</span>
+            </div>
+            <Link
+              to="/sms-settings#recharge"
+              className="inline-flex items-center justify-center rounded-xl bg-white/15 hover:bg-white/25 transition-colors p-2 text-white"
+              title="SMS Recharge"
+            >
+              <Plus className="h-4 w-4" />
+            </Link>
           </div>
-          <div className="mt-3 flex items-baseline gap-2">
+          <div className="mt-4 flex items-baseline gap-2">
             <span className="text-3xl sm:text-4xl font-bold text-white">
               {loading ? (
                 <Loader2 className="h-8 w-8 animate-spin" />
@@ -71,21 +80,17 @@ export function SmsBalanceCard() {
               <span className="ml-1 text-white/60">(@ ৳{perSmsPrice}/SMS)</span>
             </p>
           )}
-          {low && (
-            <div className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-red-500/20 px-3 py-1.5 text-xs font-medium text-white">
-              <AlertTriangle className="h-3.5 w-3.5" />
-              Low balance — recharge now
-            </div>
-          )}
         </div>
-        <Link
-          to="/sms-settings#recharge"
-          className="inline-flex items-center justify-center rounded-xl bg-white/15 hover:bg-white/25 transition-colors p-2.5 text-white"
-          title="SMS Recharge"
-        >
-          <Plus className="h-5 w-5" />
-        </Link>
+        
+        {low && (
+          <div className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-red-500/20 px-3 py-1.5 text-xs font-medium text-white self-start">
+            <AlertTriangle className="h-3.5 w-3.5" />
+            Low balance — recharge now
+          </div>
+        )}
       </div>
     </div>
+
+
   );
 }
