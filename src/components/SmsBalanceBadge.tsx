@@ -51,10 +51,22 @@ export function SmsBalanceBadge() {
 
   return (
     <div className="hidden sm:inline-flex items-center">
+      <Link
+        to="/sms-settings#recharge"
+        title="SMS রিচার্জ"
+        aria-label="SMS রিচার্জ"
+        className={`inline-flex items-center justify-center rounded-l-md border border-r-0 px-1.5 h-8 sm:h-10 transition-colors ${
+          low
+            ? "border-destructive/40 bg-destructive/10 text-destructive hover:bg-destructive/20"
+            : "border-white/20 bg-white/10 text-white/70 hover:bg-white/20"
+        }`}
+      >
+        <Plus className="h-3.5 w-3.5" />
+      </Link>
       <button
         onClick={load}
         title="SMS ব্যালেন্স (রিফ্রেশ করতে ক্লিক করুন)"
-        className={`inline-flex items-center gap-1.5 rounded-l-md border border-r-0 px-2.5 h-8 sm:h-10 text-xs font-medium transition-colors ${
+        className={`inline-flex items-center gap-1.5 rounded-r-md border px-2.5 h-8 sm:h-10 text-xs font-medium transition-colors ${
           low
             ? "border-destructive/40 bg-destructive/10 text-destructive"
             : "border-white/20 bg-white/10 text-white/90 hover:bg-white/20"
@@ -77,18 +89,6 @@ export function SmsBalanceBadge() {
           )}
         </span>
       </button>
-      <Link
-        to="/sms-settings#recharge"
-        title="SMS রিচার্জ"
-        aria-label="SMS রিচার্জ"
-        className={`inline-flex items-center justify-center rounded-r-md border px-1.5 h-8 sm:h-10 transition-colors ${
-          low
-            ? "border-destructive/40 bg-destructive/10 text-destructive hover:bg-destructive/20"
-            : "border-white/20 bg-white/10 text-white/70 hover:bg-white/20"
-        }`}
-      >
-        <Plus className="h-3.5 w-3.5" />
-      </Link>
     </div>
   );
 }
