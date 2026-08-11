@@ -242,9 +242,7 @@ export default function JobDetailPage() {
                   <AlertDialogHeader>
                     <AlertDialogTitle>Delete Job {job.job_number.startsWith("JOB-") ? job.job_number : `JOB-${job.job_number}`}?</AlertDialogTitle>
                     <AlertDialogDescription>
-                      '''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
-                                            
-                                            show this when click delete job
+                      This action cannot be undone. This will permanently delete this job record.
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
