@@ -183,6 +183,11 @@ const AddJob = () => {
     setSubmitting(true);
     try {
       const { data: { user } } = await supabase.auth.getUser();
+      if (!user) {
+        toast.error("Session expired. Please sign in again.");
+        setSubmitting(false);
+        return;
+      }
       // Fetch user profile name
       let createdByName = "";
       if (user) {
