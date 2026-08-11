@@ -14,7 +14,12 @@ Deno.serve(async (req) => {
   try {
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+      Deno.env.get("SUPABASE_ANON_KEY")!,
+      {
+        global: {
+          headers: { Authorization: req.headers.get("Authorization")! },
+        },
+      }
     );
 
     // Require a valid signed-in user
@@ -38,7 +43,12 @@ Deno.serve(async (req) => {
     }
 
 
-    const { data: cfg } = await supabase
+    const adminSupabase = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    );
+
+    const { data: cfg } = await adminSupabase
       .from("sms_config")
       .select("api_key")
       .limit(1)
