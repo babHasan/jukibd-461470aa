@@ -80,7 +80,10 @@ const AddJob = () => {
   useEffect(() => { sessionStorage.setItem("addJob_date", date); }, [date]);
 
   // Generate next sequential job number
-  const generateNextJobNumber = async () => {
+  const generateNextJobNumber = async (currentAddedJobs: JobItem[] = []) => {
+    // Get all job numbers currently in the added list to avoid internal duplicates
+    const addedNumbers = currentAddedJobs.map(j => j.jobNumber);
+
     const { data } = await supabase
       .from("jobs")
       .select("job_number")
@@ -98,7 +101,17 @@ const AddJob = () => {
         }
       }
     }
-    return `JOB-${maxNum + 1}`;
+
+    let nextNum = maxNum + 1;
+    let nextJobNumber = `JOB-${nextNum}`;
+
+    // Ensure it's not already in the "addedJobs" list if multiple are added in one session
+    while (addedNumbers.includes(nextJobNumber)) {
+      nextNum++;
+      nextJobNumber = `JOB-${nextNum}`;
+    }
+
+    return nextJobNumber;
   };
 
   useEffect(() => {
@@ -121,7 +134,7 @@ const AddJob = () => {
       toast.error("Please fill required fields (Brand, Model)");
       return;
     }
-    const autoJobNumber = jobNumber || await generateNextJobNumber();
+    const autoJobNumber = jobNumber || await generateNextJobNumber(addedJobs);
     const newJob: JobItem = {
       id: crypto.randomUUID(),
       service: "",
