@@ -100,7 +100,7 @@ Edge function returned 401: Error, {"error":"Unauthorized","details":"Auth sessi
             {error ? "—" : balance !== null ? balance.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "..."}
           </span>
           {estimatedSms !== null && (
-            <span className="ml-1 text-[10px] text-white/60">
+            <span className="ml-1 text-[9px] text-slate-500">
               (~{estimatedSms.toLocaleString("en-US")} SMS)
             </span>
           )}
