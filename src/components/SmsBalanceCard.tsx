@@ -26,7 +26,22 @@ export function SmsBalanceCard() {
           console.error(`'''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            Job Status Tracker show this job number D2399 but , Job Orders or job list not  found`);
+                                            For the code present, I get the error below.
+
+Please think step-by-step in order to resolve it.
+\`\`\`
+Edge function returned 401: Error, {"error":"Unauthorized","details":"Auth session missing!"}
+
+{
+  "timestamp": 1786533606722,
+  "error_type": "RUNTIME_ERROR",
+  "filename": "supabase/functions/sms-balance/index.ts",
+  "lineno": 0,
+  "colno": 0,
+  "stack": "not_applicable",
+  "has_blank_screen": true
+}
+\`\`\``);
 
         }
         setError(true);
