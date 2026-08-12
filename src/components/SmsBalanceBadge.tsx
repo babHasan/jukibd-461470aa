@@ -96,7 +96,7 @@ Edge function returned 401: Error, {"error":"Unauthorized","details":"Auth sessi
         )}
         <span>
           ৳{" "}
-          <span className="font-semibold text-white">
+          <span className="font-semibold text-slate-200">
             {error ? "—" : balance !== null ? balance.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "..."}
           </span>
           {estimatedSms !== null && (
