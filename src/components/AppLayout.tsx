@@ -417,8 +417,10 @@ export function AppLayout({ children }: { children: ReactNode }) {
             >
               <Menu className="h-5 w-5" />
             </button>
-            <h1 className="text-base font-semibold text-foreground">{currentLabel}</h1>
-            <SmsBalanceBadge />
+            <h1 className="text-base font-semibold text-foreground flex items-center gap-2">
+              {currentLabel}
+              {currentLabel === "DASHBOARD" && <SmsBalanceBadge />}
+            </h1>
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
             <Link to="/add-job" className="gap-1.5 sm:gap-2 bg-accent text-accent-foreground hover:bg-accent/90 inline-flex items-center justify-center rounded-md text-xs sm:text-sm font-medium h-8 sm:h-10 px-2.5 sm:px-4 py-1.5 sm:py-2">
