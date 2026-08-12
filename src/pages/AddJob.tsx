@@ -301,25 +301,26 @@ const AddJob = () => {
           
         }
 
-        // Send SMS once per challan (not per job)
+        // Send SMS once per submission (containing all jobs in the list)
         if (customerMobile && insertedJobs?.length) {
-          for (const job of insertedJobs) {
-            try {
-              await supabase.functions.invoke("send-sms", {
-                body: {
-                  repair_order_id: job.id,
-                  customer_phone: customerMobile,
-                  customer_name: job.customer_name,
-                  device_brand: job.brand_name,
-                  ticket_number: job.job_number,
-                  issue: job.details_of_problem,
-                  estimated_cost: 0,
-                  trigger_status: "received",
-                },
-              });
-            } catch (smsErr) {
-              console.error("SMS send failed for job:", job.job_number, smsErr);
-            }
+          const allJobNumbers = insertedJobs.map(j => j.job_number).join(", ");
+          
+          try {
+            await supabase.functions.invoke("send-sms", {
+              body: {
+                repair_order_id: insertedJobs[0].id, // Reference the first job ID
+                customer_phone: customerMobile,
+                customer_name: insertedJobs[0].customer_name,
+                device_brand: insertedJobs.length > 1 ? "Multiple Items" : insertedJobs[0].brand_name,
+                ticket_number: insertedJobs[0].job_number,
+                all_job_numbers: allJobNumbers,
+                issue: insertedJobs.length > 1 ? `${insertedJobs.length} items received` : insertedJobs[0].details_of_problem,
+                estimated_cost: 0,
+                trigger_status: "received",
+              },
+            });
+          } catch (smsErr) {
+            console.error("SMS send failed for challan:", smsErr);
           }
         }
 
