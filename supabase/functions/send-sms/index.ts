@@ -15,6 +15,7 @@ interface SmsRequest {
   issue: string;
   estimated_cost: number;
   trigger_status: string;
+  all_job_numbers?: string;
 }
 
 Deno.serve(async (req) => {
@@ -52,6 +53,7 @@ Deno.serve(async (req) => {
       issue,
       estimated_cost,
       trigger_status,
+      all_job_numbers,
     } = body;
 
     // Fetch the active template for this trigger status
@@ -83,7 +85,7 @@ Deno.serve(async (req) => {
       .replace(/\{\{device_brand\}\}/g, device_brand)
       .replace(/\{\{ticket_number\}\}/g, formattedJobNumber)
       .replace(/\{\{job_number\}\}/g, formattedJobNumber)
-      .replace(/\{\{all_job_numbers\}\}/g, formattedJobNumber)
+      .replace(/\{\{all_job_numbers\}\}/g, all_job_numbers || formattedJobNumber)
       .replace(/\{\{issue\}\}/g, issue)
       .replace(/\{\{estimated_cost\}\}/g, String(estimated_cost));
 
