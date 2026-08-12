@@ -72,7 +72,7 @@ Edge function returned 401: Error, {"error":"Unauthorized","details":"Auth sessi
         to="/sms-settings#recharge"
         title="SMS রিচার্জ"
         aria-label="SMS রিচার্জ"
-        className={`inline-flex items-center justify-center rounded-l-md border border-r-0 px-1.5 h-8 sm:h-10 transition-colors ${
+        className={`inline-flex items-center justify-center rounded-l-md border border-r-0 px-1.5 h-7 transition-colors ${
           low
             ? "border-destructive/40 bg-destructive/10 text-destructive hover:bg-destructive/20"
             : "border-white/20 bg-white/10 text-white/70 hover:bg-white/20"
