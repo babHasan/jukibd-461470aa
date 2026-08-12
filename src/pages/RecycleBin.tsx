@@ -65,7 +65,7 @@ export default function RecycleBin() {
 
   useEffect(() => {
     if (isAdmin) load();
-  }, [isSuperAdmin]);
+  }, [isAdmin]);
 
   async function restore(row: DeletedRow) {
     setBusy(row.row_id);
