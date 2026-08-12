@@ -75,7 +75,7 @@ Edge function returned 401: Error, {"error":"Unauthorized","details":"Auth sessi
         className={`inline-flex items-center justify-center rounded-l-md border border-r-0 px-1.5 h-7 transition-colors ${
           low
             ? "border-destructive/40 bg-destructive/10 text-destructive hover:bg-destructive/20"
-            : "border-black/50 bg-white/10 text-slate-400 hover:bg-white/20"
+            : "border-black/80 bg-white/20 text-slate-500 hover:bg-white/30"
         }`}
       >
         <Plus className="h-3.5 w-3.5" />
@@ -86,21 +86,21 @@ Edge function returned 401: Error, {"error":"Unauthorized","details":"Auth sessi
         className={`inline-flex items-center gap-1.5 rounded-r-md border px-2.5 h-7 text-[10px] sm:text-xs font-medium transition-colors cursor-pointer ${
           low
             ? "border-destructive/40 bg-destructive/10 text-destructive"
-            : "border-black bg-white/5 text-slate-200 hover:bg-white/10"
+            : "border-black/80 bg-white/10 text-slate-700 hover:bg-white/20 shadow-sm"
         }`}
       >
         {loading ? (
-          <Loader2 className="h-3.5 w-3.5 animate-spin text-slate-400" />
+          <Loader2 className="h-3.5 w-3.5 animate-spin text-slate-500" />
         ) : (
-          <MessageSquare className="h-3.5 w-3.5 text-slate-400" />
+          <MessageSquare className="h-3.5 w-3.5 text-slate-500" />
         )}
         <span>
           ৳{" "}
-          <span className="font-semibold text-slate-100">
+          <span className="font-semibold text-slate-900">
             {error ? "—" : balance !== null ? balance.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "..."}
           </span>
           {estimatedSms !== null && (
-            <span className="ml-1 text-[9px] text-slate-400 opacity-80">
+            <span className="ml-1 text-[9px] text-slate-500 font-medium">
               (~{estimatedSms.toLocaleString("en-US")} SMS)
             </span>
           )}
