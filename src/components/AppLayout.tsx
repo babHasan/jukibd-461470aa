@@ -419,7 +419,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
             </button>
             <h1 className="text-base font-semibold text-foreground flex items-center gap-2">
               {currentLabel}
-              {currentLabel === "DASHBOARD" && <SmsBalanceBadge />}
+              {(currentLabel === "DASHBOARD" || currentLabel === "RepairDesk") && <SmsBalanceBadge />}
             </h1>
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
