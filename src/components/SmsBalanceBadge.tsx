@@ -26,9 +26,7 @@ export function SmsBalanceBadge() {
           console.error(`'''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            now sent this sms
-সম্মানিত গ্রাহক আপনাদের রিপেয়ারের জন্য দেয়া পণ্য গ্রহন করা হয়েছে ৷ আপনাদের Chalan number: {{all_job_numbers}},। ধন্যবাদ - JUKIBD হেল্পলাইন - 01922330126 ।
-but see the attached photo here have two job number. need if job number one or more should be sent all job number`);
+                                            ok i am checking`);
         }
         setError(true);
       } else {
