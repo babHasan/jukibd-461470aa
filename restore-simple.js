@@ -1,4 +1,4 @@
-const { createClient } = require('@supabase/supabase-js');
+import { createClient } from '@supabase/supabase-js';
 
 const SUPABASE_URL = 'https://ljxutpxlywcvkdvaxyqu.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqeHV0cHhseXdjdmtkdmF4eXF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQxNTIxNDQsImV4cCI6MjA4OTcyODE0NH0.i-PIGHoVeQxmYCPqVa5iXHu_YGjVZ1ZZFjV1Yusawwk';
