@@ -26,7 +26,8 @@ export function SmsBalanceCard() {
           console.error(`'''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            receive sms now ok, need also same as when ✅ মেরামত সম্পন্ন (Completed) sms`);
+                                            Job Status Tracker show this job number D2399 but , Job Orders or job list not  found`);
+
         }
         setError(true);
       } else {
