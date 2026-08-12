@@ -67,15 +67,15 @@ Edge function returned 401: Error, {"error":"Unauthorized","details":"Auth sessi
   const estimatedSms = balance !== null ? Math.floor(balance / perSmsPrice) : null;
 
   return (
-    <div className="hidden sm:inline-flex items-center">
+    <div className="inline-flex items-center">
       <Link
         to="/sms-settings#recharge"
         title="SMS রিচার্জ"
         aria-label="SMS রিচার্জ"
-        className={`inline-flex items-center justify-center rounded-l-md border border-r-0 px-1.5 h-8 sm:h-10 transition-colors ${
+        className={`inline-flex items-center justify-center rounded-l-md border border-r-0 px-1.5 h-7 transition-colors ${
           low
             ? "border-destructive/40 bg-destructive/10 text-destructive hover:bg-destructive/20"
-            : "border-white/20 bg-white/10 text-white/70 hover:bg-white/20"
+            : "border-blue-500/20 bg-blue-500/10 text-slate-400 hover:bg-blue-500/20"
         }`}
       >
         <Plus className="h-3.5 w-3.5" />
@@ -83,10 +83,10 @@ Edge function returned 401: Error, {"error":"Unauthorized","details":"Auth sessi
       <button
         onClick={load}
         title="SMS ব্যালেন্স (রিফ্রেশ করতে ক্লিক করুন)"
-        className={`inline-flex items-center gap-1.5 rounded-r-md border px-2.5 h-8 sm:h-10 text-xs font-medium transition-colors ${
+        className={`inline-flex items-center gap-1.5 rounded-r-md border px-2.5 h-7 text-[10px] sm:text-xs font-medium transition-colors ${
           low
             ? "border-destructive/40 bg-destructive/10 text-destructive"
-            : "border-white/20 bg-white/10 text-white/90 hover:bg-white/20"
+            : "border-blue-500/20 bg-blue-500/10 text-slate-200 hover:bg-blue-500/20"
         }`}
       >
         {loading ? (
@@ -96,11 +96,11 @@ Edge function returned 401: Error, {"error":"Unauthorized","details":"Auth sessi
         )}
         <span>
           ৳{" "}
-          <span className="font-semibold text-white">
+          <span className="font-semibold text-slate-200">
             {error ? "—" : balance !== null ? balance.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "..."}
           </span>
           {estimatedSms !== null && (
-            <span className="ml-1 text-[10px] text-white/60">
+            <span className="ml-1 text-[9px] text-slate-500">
               (~{estimatedSms.toLocaleString("en-US")} SMS)
             </span>
           )}
