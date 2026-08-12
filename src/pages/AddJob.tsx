@@ -79,21 +79,24 @@ const AddJob = () => {
   useEffect(() => { sessionStorage.setItem("addJob_branch", selectedBranch); }, [selectedBranch]);
   useEffect(() => { sessionStorage.setItem("addJob_date", date); }, [date]);
 
-  // Generate next sequential job number
+  // Generate next sequential job number that doesn't exist in DB or current list
   const generateNextJobNumber = async (currentAddedJobs: JobItem[] = []) => {
-    // Get all job numbers currently in the added list to avoid internal duplicates
-    const addedNumbers = currentAddedJobs.map(j => j.jobNumber);
+    const addedNumbers = new Set(currentAddedJobs.map(j => j.jobNumber.toLowerCase()));
 
+    // Fetch existing job numbers from DB to find the highest
     const { data } = await supabase
       .from("jobs")
       .select("job_number")
       .ilike("job_number", "JOB-%")
       .order("created_at", { ascending: false })
-      .limit(100);
+      .limit(200);
     
     let maxNum = 99;
+    const dbNumbers = new Set<string>();
+
     if (data) {
       for (const row of data) {
+        dbNumbers.add(row.job_number.toLowerCase());
         const match = row.job_number.match(/^JOB-(\d+)$/i);
         if (match) {
           const num = parseInt(match[1], 10);
@@ -105,8 +108,20 @@ const AddJob = () => {
     let nextNum = maxNum + 1;
     let nextJobNumber = `JOB-${nextNum}`;
 
-    // Ensure it's not already in the "addedJobs" list if multiple are added in one session
-    while (addedNumbers.includes(nextJobNumber)) {
+    // Verify it doesn't exist in DB (even if not in top 200) or current session list
+    // We loop until we find a truly unique number
+    while (true) {
+      const lower = nextJobNumber.toLowerCase();
+      if (!addedNumbers.has(lower)) {
+        // Double check against DB for this specific candidate
+        const { data: exists } = await supabase
+          .from("jobs")
+          .select("job_number")
+          .ilike("job_number", nextJobNumber)
+          .maybeSingle();
+        
+        if (!exists) break;
+      }
       nextNum++;
       nextJobNumber = `JOB-${nextNum}`;
     }
