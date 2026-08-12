@@ -50,10 +50,6 @@ Deno.serve(async (req) => {
     }
 
 
-    const adminSupabase = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-    );
 
     const { data: cfg } = await adminSupabase
       .from("sms_config")
