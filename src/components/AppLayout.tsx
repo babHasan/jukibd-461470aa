@@ -419,7 +419,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
             </button>
             <h1 className="text-base font-semibold text-foreground flex items-center gap-2">
               {currentLabel}
-              {(currentLabel === "DASHBOARD" || currentLabel === "RepairDesk") && (
+              {(currentLabel === "DASHBOARD" || currentLabel === "RepairDesk" || location.pathname === "/") && (
                 <div className="flex items-center gap-2">
                   <SmsBalanceBadge />
                 </div>
