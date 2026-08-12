@@ -80,12 +80,17 @@ Deno.serve(async (req) => {
       : `JOB-${rawTicket}`;
 
     // Replace placeholders
+    // Logic: if all_job_numbers is provided and contains multiple jobs (comma separated),
+    // we should use that even for {{job_number}} and {{ticket_number}} if they are used in the template
+    // as per user request to ensure only 1 SMS is sent with all numbers.
+    const jobNumbersString = all_job_numbers || formattedJobNumber;
+
     const message = template.template_text
       .replace(/\{\{customer_name\}\}/g, customer_name)
       .replace(/\{\{device_brand\}\}/g, device_brand)
-      .replace(/\{\{ticket_number\}\}/g, formattedJobNumber)
-      .replace(/\{\{job_number\}\}/g, formattedJobNumber)
-      .replace(/\{\{all_job_numbers\}\}/g, all_job_numbers || formattedJobNumber)
+      .replace(/\{\{ticket_number\}\}/g, jobNumbersString)
+      .replace(/\{\{job_number\}\}/g, jobNumbersString)
+      .replace(/\{\{all_job_numbers\}\}/g, jobNumbersString)
       .replace(/\{\{issue\}\}/g, issue)
       .replace(/\{\{estimated_cost\}\}/g, String(estimated_cost));
 
