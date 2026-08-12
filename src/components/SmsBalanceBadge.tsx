@@ -9,15 +9,15 @@ export function SmsBalanceBadge() {
   const [error, setError] = useState(false);
 
   async function load() {
-    const { data: { session } } = await supabase.auth.getSession();
-    if (!session) {
-      setLoading(false);
-      return;
-    }
-
     setLoading(true);
     setError(false);
     try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        setLoading(false);
+        return;
+      }
+
       const { data, error } = await supabase.functions.invoke("sms-balance");
       if (error || data?.error || data?.balance == null) {
         console.error("SMS balance error:", error || data?.error);
@@ -83,7 +83,7 @@ Edge function returned 401: Error, {"error":"Unauthorized","details":"Auth sessi
       <button
         onClick={load}
         title="SMS ব্যালেন্স (রিফ্রেশ করতে ক্লিক করুন)"
-        className={`inline-flex items-center gap-1.5 rounded-r-md border px-2.5 h-7 text-[10px] sm:text-xs font-medium transition-colors ${
+        className={`inline-flex items-center gap-1.5 rounded-r-md border px-2.5 h-7 text-[10px] sm:text-xs font-medium transition-colors cursor-pointer ${
           low
             ? "border-destructive/40 bg-destructive/10 text-destructive"
             : "border-blue-500/20 bg-blue-500/10 text-slate-200 hover:bg-blue-500/20"
