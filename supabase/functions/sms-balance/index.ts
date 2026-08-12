@@ -32,11 +32,18 @@ Deno.serve(async (req) => {
     }
 
     const token = authHeader.replace("Bearer ", "");
-    const { data: userData, error: userErr } = await supabase.auth.getUser(token);
+    
+    // Use service role client to verify the user since the standard client might fail on some platforms/configs
+    const adminSupabase = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    );
+    
+    const { data: userData, error: userErr } = await adminSupabase.auth.getUser(token);
     
     if (userErr || !userData?.user) {
-      console.error("Auth error:", userErr);
-      return new Response(JSON.stringify({ error: "Unauthorized", details: "Auth session missing!" }), {
+      console.error("Auth error details:", userErr);
+      return new Response(JSON.stringify({ error: "Unauthorized", details: "Auth session missing or invalid!" }), {
         status: 401,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
