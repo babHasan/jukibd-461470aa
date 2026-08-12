@@ -67,7 +67,7 @@ Edge function returned 401: Error, {"error":"Unauthorized","details":"Auth sessi
   const estimatedSms = balance !== null ? Math.floor(balance / perSmsPrice) : null;
 
   return (
-    <div className="hidden sm:inline-flex items-center">
+    <div className="inline-flex items-center">
       <Link
         to="/sms-settings#recharge"
         title="SMS রিচার্জ"
