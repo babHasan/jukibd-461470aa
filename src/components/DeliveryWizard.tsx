@@ -126,18 +126,35 @@ export function DeliveryWizard({ open, onOpenChange, jobs, onCompleted }: Delive
   }
 
   async function sendDeliverySms(jobs: JobItem[]) {
-    for (const job of jobs) {
-      if (!job?.customer_id) continue;
+    if (jobs.length === 0) return;
+
+    // Filter jobs that have a customer_id
+    const validJobs = jobs.filter(j => j.customer_id);
+    if (validJobs.length === 0) return;
+
+    // Consolidate job numbers
+    const allJobNumbers = validJobs
+      .map((j) => {
+        const raw = String(j.job_number ?? "").trim();
+        return raw.toUpperCase().startsWith("JOB-") ? raw : `JOB-${raw}`;
+      })
+      .join(", ");
+
+    // We send one SMS to each unique customer in the set of jobs
+    const customerIds = Array.from(new Set(validJobs.map(j => j.customer_id)));
+
+    for (const customerId of customerIds) {
       try {
         const { data: client } = await supabase
           .from("clients")
           .select("contact_number")
-          .eq("id", job.customer_id)
+          .eq("id", customerId)
           .single();
 
         if (!client?.contact_number) continue;
 
-        const formattedJobNumber = String(job.job_number ?? "").trim();
+        // Use the first job of this customer for context
+        const job = validJobs.find(j => j.customer_id === customerId)!;
 
         await supabase.functions.invoke("send-sms", {
           body: {
@@ -145,7 +162,8 @@ export function DeliveryWizard({ open, onOpenChange, jobs, onCompleted }: Delive
             customer_phone: client.contact_number,
             customer_name: job.customer_name || "",
             device_brand: job.brand_name || "",
-            ticket_number: formattedJobNumber,
+            ticket_number: job.job_number, // Fallback
+            all_job_numbers: allJobNumbers, // Consolidated
             issue: job.details_of_problem || "",
             estimated_cost: job.service_charge || 0,
             trigger_status: "picked-up",
