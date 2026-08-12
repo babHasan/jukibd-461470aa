@@ -125,39 +125,35 @@ export function DeliveryWizard({ open, onOpenChange, jobs, onCompleted }: Delive
     return path;
   }
 
-  async function sendDeliverySms(jobs: JobItem[], totalCharge: number) {
-    const job = jobs[0];
-    if (!job?.customer_id) return;
-    try {
-      const { data: client } = await supabase
-        .from("clients")
-        .select("contact_number")
-        .eq("id", job.customer_id)
-        .single();
+  async function sendDeliverySms(jobs: JobItem[]) {
+    for (const job of jobs) {
+      if (!job?.customer_id) continue;
+      try {
+        const { data: client } = await supabase
+          .from("clients")
+          .select("contact_number")
+          .eq("id", job.customer_id)
+          .single();
 
-      if (!client?.contact_number) return;
+        if (!client?.contact_number) continue;
 
-      const allJobNumbers = jobs
-        .map(j => {
-          const raw = String(j.job_number ?? "").trim();
-          return raw.toUpperCase().startsWith("JOB-") ? raw : `JOB-${raw}`;
-        })
-        .join(", ");
+        const formattedJobNumber = String(job.job_number ?? "").trim();
 
-      await supabase.functions.invoke("send-sms", {
-        body: {
-          repair_order_id: job.id,
-          customer_phone: client.contact_number,
-          customer_name: job.customer_name || "",
-          device_brand: job.brand_name || "",
-          ticket_number: allJobNumbers,
-          issue: job.details_of_problem || "",
-          estimated_cost: totalCharge,
-          trigger_status: "picked-up",
-        },
-      });
-    } catch (err) {
-      console.error("SMS send failed", err);
+        await supabase.functions.invoke("send-sms", {
+          body: {
+            repair_order_id: job.id,
+            customer_phone: client.contact_number,
+            customer_name: job.customer_name || "",
+            device_brand: job.brand_name || "",
+            ticket_number: formattedJobNumber,
+            issue: job.details_of_problem || "",
+            estimated_cost: job.service_charge || 0,
+            trigger_status: "picked-up",
+          },
+        });
+      } catch (err) {
+        console.error("SMS send failed", err);
+      }
     }
   }
 
@@ -218,9 +214,8 @@ export function DeliveryWizard({ open, onOpenChange, jobs, onCompleted }: Delive
           return;
         }
 
-        // Send one consolidated SMS for all selected jobs in the group
       }
-      await sendDeliverySms(selected, payableAmount);
+      await sendDeliverySms(selected);
       
       toast.success("Jobs marked as Picked Up & SMS sent");
       
