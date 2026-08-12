@@ -83,7 +83,7 @@ Edge function returned 401: Error, {"error":"Unauthorized","details":"Auth sessi
       <button
         onClick={load}
         title="SMS ব্যালেন্স (রিফ্রেশ করতে ক্লিক করুন)"
-        className={`inline-flex items-center gap-1.5 rounded-r-md border px-2.5 h-8 sm:h-10 text-xs font-medium transition-colors ${
+        className={`inline-flex items-center gap-1.5 rounded-r-md border px-2.5 h-7 text-[10px] sm:text-xs font-medium transition-colors ${
           low
             ? "border-destructive/40 bg-destructive/10 text-destructive"
             : "border-white/20 bg-white/10 text-white/90 hover:bg-white/20"
