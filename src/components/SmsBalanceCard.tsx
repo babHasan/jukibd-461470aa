@@ -26,7 +26,7 @@ export function SmsBalanceCard() {
           console.error(`'''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            see now came two sms two job number , need should be sent 1 sms one or more job number`);
+                                            receive sms now ok, need also same as when ✅ মেরামত সম্পন্ন (Completed) sms`);
         }
         setError(true);
       } else {
