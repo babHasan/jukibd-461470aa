@@ -26,7 +26,7 @@ export function SmsBalanceBadge() {
           console.error(`'''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
-                                            ok i am checking`);
+                                            see should be sent all job number`);
         }
         setError(true);
       } else {
