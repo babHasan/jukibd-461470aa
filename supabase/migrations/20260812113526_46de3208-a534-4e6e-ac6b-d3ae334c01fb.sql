@@ -1,0 +1,1 @@
+DELETE FROM public.jobs WHERE job_number = 'D2399';
