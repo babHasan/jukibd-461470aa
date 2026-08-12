@@ -125,8 +125,9 @@ export function DeliveryWizard({ open, onOpenChange, jobs, onCompleted }: Delive
     return path;
   }
 
-  async function sendDeliverySms(job: JobItem, totalCharge: number) {
-    if (!job.customer_id) return;
+  async function sendDeliverySms(jobs: JobItem[], totalCharge: number) {
+    const job = jobs[0];
+    if (!job?.customer_id) return;
     try {
       const { data: client } = await supabase
         .from("clients")
@@ -136,20 +137,27 @@ export function DeliveryWizard({ open, onOpenChange, jobs, onCompleted }: Delive
 
       if (!client?.contact_number) return;
 
+      const allJobNumbers = jobs
+        .map(j => {
+          const raw = String(j.job_number ?? "").trim();
+          return raw.toUpperCase().startsWith("JOB-") ? raw : `JOB-${raw}`;
+        })
+        .join(", ");
+
       await supabase.functions.invoke("send-sms", {
         body: {
           repair_order_id: job.id,
           customer_phone: client.contact_number,
           customer_name: job.customer_name || "",
           device_brand: job.brand_name || "",
-          ticket_number: job.factory_challan_number || job.job_number,
+          ticket_number: allJobNumbers,
           issue: job.details_of_problem || "",
           estimated_cost: totalCharge,
           trigger_status: "picked-up",
         },
       });
     } catch (err) {
-      console.error("SMS send failed for", job.job_number, err);
+      console.error("SMS send failed", err);
     }
   }
 
@@ -210,13 +218,10 @@ export function DeliveryWizard({ open, onOpenChange, jobs, onCompleted }: Delive
           return;
         }
 
-        // Send SMS once per challan, not per job
-        const challanKey = job.factory_challan_number || job.id;
-        if (!smsSentChallans.has(challanKey)) {
-          smsSentChallans.add(challanKey);
-          await sendDeliverySms(job, payableAmount);
-        }
+        // Send one consolidated SMS for all selected jobs in the group
       }
+      await sendDeliverySms(selected, payableAmount);
+      
       toast.success("Jobs marked as Picked Up & SMS sent");
       
       onOpenChange(false);

@@ -83,6 +83,7 @@ Deno.serve(async (req) => {
       .replace(/\{\{device_brand\}\}/g, device_brand)
       .replace(/\{\{ticket_number\}\}/g, formattedJobNumber)
       .replace(/\{\{job_number\}\}/g, formattedJobNumber)
+      .replace(/\{\{all_job_numbers\}\}/g, formattedJobNumber)
       .replace(/\{\{issue\}\}/g, issue)
       .replace(/\{\{estimated_cost\}\}/g, String(estimated_cost));
 
