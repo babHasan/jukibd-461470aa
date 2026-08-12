@@ -149,7 +149,7 @@ const AddJob = () => {
       toast.error("Please fill required fields (Brand, Model)");
       return;
     }
-    const autoJobNumber = jobNumber || await generateNextJobNumber(addedJobs);
+    const autoJobNumber = jobNumber.trim() || await generateNextJobNumber(addedJobs);
     const newJob: JobItem = {
       id: crypto.randomUUID(),
       service: "",
