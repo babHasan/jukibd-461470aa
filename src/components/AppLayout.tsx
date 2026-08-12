@@ -69,7 +69,7 @@ interface NavItem {
   label: string;
   icon: any;
   children?: SubItem[];
-  superOnly?: boolean;
+  adminOnly?: boolean;
 }
 
 const navItems: NavItem[] = [
@@ -191,7 +191,7 @@ const navItems: NavItem[] = [
     ],
   },
   { to: "/backup", label: "BACKUP DATABASE", icon: Database },
-  { to: "/recycle-bin", label: "RECYCLE BIN", icon: Trash2, superOnly: true },
+  { to: "/recycle-bin", label: "RECYCLE BIN", icon: Trash2, adminOnly: true },
 ];
 
 function SidebarItem({
@@ -373,7 +373,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
         <nav className="flex-1 overflow-y-auto space-y-1 px-3 py-3 scrollbar-thin">
           {navItems
             .filter((item) => {
-              if (item.superOnly) return isSuperAdmin;
+              if (item.adminOnly) return isAdmin;
               if (isAdmin) return true;
               if (item.label === "ADMIN") return false;
               const requiredModule = navPermissionMap[item.label];

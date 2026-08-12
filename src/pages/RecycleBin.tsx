@@ -44,7 +44,7 @@ const TABLE_LABELS: Record<string, string> = {
 };
 
 export default function RecycleBin() {
-  const { isSuperAdmin, loading: authLoading } = useAuth();
+  const { isAdmin, loading: authLoading } = useAuth();
   const [rows, setRows] = useState<DeletedRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<string>("all");
@@ -64,7 +64,7 @@ export default function RecycleBin() {
   }
 
   useEffect(() => {
-    if (isSuperAdmin) load();
+    if (isAdmin) load();
   }, [isSuperAdmin]);
 
   async function restore(row: DeletedRow) {
@@ -99,7 +99,7 @@ export default function RecycleBin() {
   }
 
   if (authLoading) return null;
-  if (!isSuperAdmin) return <Navigate to="/" replace />;
+  if (!isAdmin) return <Navigate to="/" replace />;
 
   const tableCounts = rows.reduce<Record<string, number>>((acc, r) => {
     acc[r.table_name] = (acc[r.table_name] || 0) + 1;
@@ -120,7 +120,7 @@ export default function RecycleBin() {
             <Trash2 className="h-6 w-6 text-destructive" /> Recycle Bin
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
-            Super-admin only. Rows deleted from anywhere in the app appear here. Restore them or purge them permanently.
+            Admin only. Rows deleted from anywhere in the app appear here. Restore them or purge them permanently.
           </p>
         </div>
 
