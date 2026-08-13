@@ -159,19 +159,21 @@ export default function Customers() {
             <UserCircle className="h-6 w-6 text-primary" />
             <h2 className="text-xl font-bold text-foreground">CLIENT LIST</h2>
           </div>
-          {isAdmin && (
-            <div className="flex items-center gap-2">
-              <Button onClick={openAdd}>
-                <PlusCircle className="mr-2 h-4 w-4" />
-                ADD NEW CLIENT
-              </Button>
-              <input type="file" accept=".xlsx,.xls,.csv" ref={fileInputRef} className="hidden" onChange={handleImportExcel} />
-              <Button variant="secondary" onClick={() => fileInputRef.current?.click()}>
-                <FileUp className="mr-2 h-4 w-4" />
-                IMPORT EXCEL
-              </Button>
-            </div>
-          )}
+          <div className="flex items-center gap-2">
+            <Button onClick={openAdd}>
+              <PlusCircle className="mr-2 h-4 w-4" />
+              ADD NEW CLIENT
+            </Button>
+            {isAdmin && (
+              <>
+                <input type="file" accept=".xlsx,.xls,.csv" ref={fileInputRef} className="hidden" onChange={handleImportExcel} />
+                <Button variant="secondary" onClick={() => fileInputRef.current?.click()}>
+                  <FileUp className="mr-2 h-4 w-4" />
+                  IMPORT EXCEL
+                </Button>
+              </>
+            )}
+          </div>
         </div>
 
         <div className="flex items-center justify-between gap-4">
