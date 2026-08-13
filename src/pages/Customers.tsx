@@ -35,7 +35,7 @@ interface Client {
 }
 
 export default function Customers() {
-  const { isAdmin } = useAuth();
+  const { isAdmin, isSuperAdmin } = useAuth();
   const [clients, setClients] = useState<Client[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -159,19 +159,21 @@ export default function Customers() {
             <UserCircle className="h-6 w-6 text-primary" />
             <h2 className="text-xl font-bold text-foreground">CLIENT LIST</h2>
           </div>
-          {isAdmin && (
-            <div className="flex items-center gap-2">
-              <Button onClick={openAdd}>
-                <PlusCircle className="mr-2 h-4 w-4" />
-                ADD NEW CLIENT
-              </Button>
-              <input type="file" accept=".xlsx,.xls,.csv" ref={fileInputRef} className="hidden" onChange={handleImportExcel} />
-              <Button variant="secondary" onClick={() => fileInputRef.current?.click()}>
-                <FileUp className="mr-2 h-4 w-4" />
-                IMPORT EXCEL
-              </Button>
-            </div>
-          )}
+          <div className="flex items-center gap-2">
+            <Button onClick={openAdd}>
+              <PlusCircle className="mr-2 h-4 w-4" />
+              ADD NEW CLIENT
+            </Button>
+            {isSuperAdmin && (
+              <>
+                <input type="file" accept=".xlsx,.xls,.csv" ref={fileInputRef} className="hidden" onChange={handleImportExcel} />
+                <Button variant="secondary" onClick={() => fileInputRef.current?.click()}>
+                  <FileUp className="mr-2 h-4 w-4" />
+                  IMPORT EXCEL
+                </Button>
+              </>
+            )}
+          </div>
         </div>
 
         <div className="flex items-center justify-between gap-4">
@@ -204,7 +206,7 @@ export default function Customers() {
                 <TableHead>Email ID</TableHead>
                 <TableHead>Address</TableHead>
                 <TableHead>Remarks</TableHead>
-                {isAdmin && <TableHead className="w-20 text-right">Edit</TableHead>}
+                <TableHead className="w-20 text-right">Edit</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -234,12 +236,12 @@ export default function Customers() {
                     <TableCell className="text-muted-foreground">{client.email || "—"}</TableCell>
                     <TableCell className="text-muted-foreground max-w-[200px] truncate">{client.address || "—"}</TableCell>
                     <TableCell className="text-muted-foreground">{client.remarks || "—"}</TableCell>
-                    {isAdmin && (
-                      <TableCell className="text-right">
-                        <div className="flex items-center justify-end gap-1">
-                          <Button size="sm" variant="default" onClick={() => openEdit(client)}>
-                            <Edit className="h-3.5 w-3.5 mr-1" /> EDIT
-                          </Button>
+                    <TableCell className="text-right">
+                      <div className="flex items-center justify-end gap-1">
+                        <Button size="sm" variant="default" onClick={() => openEdit(client)}>
+                          <Edit className="h-3.5 w-3.5 mr-1" /> EDIT
+                        </Button>
+                        {isSuperAdmin && (
                           <AlertDialog>
                             <AlertDialogTrigger asChild>
                               <Button size="sm" variant="destructive">
@@ -269,9 +271,9 @@ export default function Customers() {
                               </AlertDialogFooter>
                             </AlertDialogContent>
                           </AlertDialog>
-                        </div>
-                      </TableCell>
-                    )}
+                        )}
+                      </div>
+                    </TableCell>
                   </TableRow>
                 ))
               )}
