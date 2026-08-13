@@ -241,7 +241,7 @@ export default function Customers() {
                         <Button size="sm" variant="default" onClick={() => openEdit(client)}>
                           <Edit className="h-3.5 w-3.5 mr-1" /> EDIT
                         </Button>
-                        {isAdmin && (
+                        {isSuperAdmin && (
                           <AlertDialog>
                             <AlertDialogTrigger asChild>
                               <Button size="sm" variant="destructive">
