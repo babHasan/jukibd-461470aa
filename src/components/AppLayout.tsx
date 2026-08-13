@@ -324,7 +324,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
   const currentLabel =
     navItems.find((n) => n.to === location.pathname)?.label ||
     navItems.flatMap((n) => n.children || []).find((c) => c.to === location.pathname)?.label ||
-    "RepairDesk";
+    (location.pathname === "/" ? "DASHBOARD" : "RepairDesk");
 
   return (
     <div className="flex h-screen overflow-hidden bg-background">
@@ -419,7 +419,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
             </button>
             <h1 className="text-base font-semibold text-foreground flex items-center gap-2">
               {currentLabel}
-              {(currentLabel === "DASHBOARD" || currentLabel === "RepairDesk" || location.pathname === "/") && (
+              {(currentLabel === "DASHBOARD" || currentLabel === "RepairDesk" || location.pathname === "/" || location.pathname === "") && (
                 <div className="flex items-center gap-2">
                   <SmsBalanceBadge />
                 </div>
