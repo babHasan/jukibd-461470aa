@@ -35,10 +35,10 @@ export function SmsBalanceBadge() {
 
 Please think step-by-step in order to resolve it.
 \`\`\`
-Edge function returned 401: Error, {"error":"Unauthorized","details":"Auth session missing!"}
+Edge function returned 401: Error, {"error":"Unauthorized","details":"Auth session missing or invalid!"}
 
 {
-  "timestamp": 1786533606722,
+  "timestamp": 1786598576341,
   "error_type": "RUNTIME_ERROR",
   "filename": "supabase/functions/sms-balance/index.ts",
   "lineno": 0,
