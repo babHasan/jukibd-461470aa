@@ -14,11 +14,16 @@ export function SmsBalanceBadge() {
     try {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) {
+        console.warn("No active session found when loading SMS balance");
         setLoading(false);
         return;
       }
 
-      const { data, error } = await supabase.functions.invoke("sms-balance");
+      const { data, error } = await supabase.functions.invoke("sms-balance", {
+        headers: {
+          Authorization: `Bearer ${session.access_token}`
+        }
+      });
       if (error || data?.error || data?.balance == null) {
         console.error("SMS balance error:", error || data?.error);
         if (data?.error === "Unauthorized") {
