@@ -26,8 +26,7 @@ export function SmsBalanceBadge() {
       });
       if (error || data?.error || data?.balance == null) {
         console.error("SMS balance error:", error || data?.error);
-        if (data?.error === "Unauthorized") {
-          setError(true);
+        setError(true);
           console.error(`'''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
                                         
                                             
