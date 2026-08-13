@@ -97,11 +97,12 @@ export default function SmsSettings() {
   }
 
   async function fetchLogs() {
-    const { data } = await supabase
+    let query = supabase
       .from("sms_logs")
       .select("*")
-      .order("created_at", { ascending: false })
-      .limit(50);
+      .order("created_at", { ascending: false });
+      
+    const { data } = await query.limit(100);
     setLogs(data || []);
   }
 
@@ -261,7 +262,7 @@ export default function SmsSettings() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
               <History className="h-5 w-5" />
-              SMS লগ (সর্বশেষ ৫০টি)
+              SMS লগ (সর্বশেষ ১০০টি)
             </CardTitle>
           </CardHeader>
           <CardContent>

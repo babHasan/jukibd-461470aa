@@ -416,7 +416,7 @@ export default function JobList() {
                 <TableHead className="font-semibold">Date</TableHead>
                 <TableHead className="font-semibold">Customer & Info</TableHead>
                 <TableHead className="font-semibold">Service</TableHead>
-                <TableHead className="font-semibold">Challan Number</TableHead>
+                <TableHead className="font-semibold">Challan / Job Number</TableHead>
                 <TableHead className="font-semibold text-right">Change Status</TableHead>
               </TableRow>
             </TableHeader>
