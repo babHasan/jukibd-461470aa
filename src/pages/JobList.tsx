@@ -416,7 +416,7 @@ export default function JobList() {
                 <TableHead className="font-semibold">Date</TableHead>
                 <TableHead className="font-semibold">Customer & Info</TableHead>
                 <TableHead className="font-semibold">Service</TableHead>
-                <TableHead className="font-semibold">Challan / Job Number</TableHead>
+                <TableHead className="font-semibold">Challan Number</TableHead>
                 <TableHead className="font-semibold text-right">Change Status</TableHead>
               </TableRow>
             </TableHeader>
@@ -489,14 +489,7 @@ export default function JobList() {
                         </table>
                       </div>
                     </TableCell>
-                    <TableCell>
-                      <div className="text-xs font-mono space-y-1">
-                        {group.factory_challan_number && <p className="font-semibold">{group.factory_challan_number}</p>}
-                        {group.jobs.map(j => (
-                          <p key={j.id} className="text-muted-foreground opacity-70">{j.job_number}</p>
-                        ))}
-                      </div>
-                    </TableCell>
+                    <TableCell className="text-sm">{group.factory_challan_number || "—"}</TableCell>
                     <TableCell className="text-right">
                       <Button
                         size="sm"
