@@ -164,7 +164,7 @@ export default function Customers() {
               <PlusCircle className="mr-2 h-4 w-4" />
               ADD NEW CLIENT
             </Button>
-            {isAdmin && (
+            {isSuperAdmin && (
               <>
                 <input type="file" accept=".xlsx,.xls,.csv" ref={fileInputRef} className="hidden" onChange={handleImportExcel} />
                 <Button variant="secondary" onClick={() => fileInputRef.current?.click()}>
