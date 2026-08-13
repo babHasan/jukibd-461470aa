@@ -489,7 +489,14 @@ export default function JobList() {
                         </table>
                       </div>
                     </TableCell>
-                    <TableCell className="text-sm">{group.factory_challan_number || "—"}</TableCell>
+                    <TableCell>
+                      <div className="text-xs font-mono space-y-1">
+                        {group.factory_challan_number && <p className="font-semibold">{group.factory_challan_number}</p>}
+                        {group.jobs.map(j => (
+                          <p key={j.id} className="text-muted-foreground opacity-70">{j.job_number}</p>
+                        ))}
+                      </div>
+                    </TableCell>
                     <TableCell className="text-right">
                       <Button
                         size="sm"
