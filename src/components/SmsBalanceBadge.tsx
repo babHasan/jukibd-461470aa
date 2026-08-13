@@ -19,56 +19,17 @@ export function SmsBalanceBadge() {
         return;
       }
 
-      const { data, error } = await supabase.functions.invoke("sms-balance", {
+      const { data, error: invokeError } = await supabase.functions.invoke("sms-balance", {
         headers: {
           Authorization: `Bearer ${session.access_token}`
         }
       });
-      if (error || data?.error || data?.balance == null) {
-        console.error("SMS balance error:", error || data?.error);
-        setError(true);
-          console.error(`'''Do not make any visual modifications. The phrases I write are commands to understand what I want, not to be written down. Understand their content well, then execute what is required.'''
-                                        
-                                            
-                                            For the code present, I get the error below.
 
-Please think step-by-step in order to resolve it.
-\`\`\`
-# Error number 1:
-#################
-
-Edge function returned 401: Error, {"error":"Unauthorized","details":"Auth session missing or invalid!"}
-
-{
-  "timestamp": 1786598660634,
-  "error_type": "RUNTIME_ERROR",
-  "filename": "supabase/functions/sms-balance/index.ts",
-  "lineno": 0,
-  "colno": 0,
-  "stack": "not_applicable",
-  "has_blank_screen": true
-}
-
-# Error number 2:
-#################
-
-Edge function returned 401: Error, {"error":"Unauthorized","details":"Auth session missing or invalid!","debug_info":"Auth session missing!"}
-
-{
-  "timestamp": 1786598740289,
-  "error_type": "RUNTIME_ERROR",
-  "filename": "supabase/functions/sms-balance/index.ts",
-  "lineno": 0,
-  "colno": 0,
-  "stack": "not_applicable",
-  "has_blank_screen": true
-}
-\`\`\``);
-
-        }
+      if (invokeError || data?.error || data?.balance === undefined) {
+        console.error("SMS balance error:", invokeError || data?.error);
         setError(true);
       } else {
-        setBalance(Number(data.balance));
+        setBalance(data.balance !== null ? Number(data.balance) : 0);
       }
     } catch (err) {
       console.error("SMS balance fetch failed:", err);
@@ -76,7 +37,6 @@ Edge function returned 401: Error, {"error":"Unauthorized","details":"Auth sessi
     }
     setLoading(false);
   }
-
 
   useEffect(() => {
     load();
