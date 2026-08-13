@@ -236,12 +236,12 @@ export default function Customers() {
                     <TableCell className="text-muted-foreground">{client.email || "—"}</TableCell>
                     <TableCell className="text-muted-foreground max-w-[200px] truncate">{client.address || "—"}</TableCell>
                     <TableCell className="text-muted-foreground">{client.remarks || "—"}</TableCell>
-                    {isAdmin && (
-                      <TableCell className="text-right">
-                        <div className="flex items-center justify-end gap-1">
-                          <Button size="sm" variant="default" onClick={() => openEdit(client)}>
-                            <Edit className="h-3.5 w-3.5 mr-1" /> EDIT
-                          </Button>
+                    <TableCell className="text-right">
+                      <div className="flex items-center justify-end gap-1">
+                        <Button size="sm" variant="default" onClick={() => openEdit(client)}>
+                          <Edit className="h-3.5 w-3.5 mr-1" /> EDIT
+                        </Button>
+                        {isAdmin && (
                           <AlertDialog>
                             <AlertDialogTrigger asChild>
                               <Button size="sm" variant="destructive">
@@ -271,9 +271,9 @@ export default function Customers() {
                               </AlertDialogFooter>
                             </AlertDialogContent>
                           </AlertDialog>
-                        </div>
-                      </TableCell>
-                    )}
+                        )}
+                      </div>
+                    </TableCell>
                   </TableRow>
                 ))
               )}
