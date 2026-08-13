@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 import { Save } from "lucide-react";
 import { UserPhotoUpload } from "@/components/UserPhotoUpload";
@@ -31,6 +32,7 @@ export default function AddUser() {
     nid: "",
     address: "",
     password: "",
+    role: "user",
   });
   const [selectedModules, setSelectedModules] = useState<string[]>([]);
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
@@ -94,7 +96,7 @@ export default function AddUser() {
       .eq("id", userId);
 
     // Assign 'user' role
-    await supabase.from("user_roles").insert({ user_id: userId, role: "user" });
+    await supabase.from("user_roles").insert({ user_id: userId, role: form.role as "admin" | "user" | "super_admin" });
 
     // Insert permissions
     if (selectedModules.length > 0) {
@@ -183,6 +185,19 @@ export default function AddUser() {
                       placeholder="Address"
                       rows={3}
                     />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Role</Label>
+                    <Select value={form.role} onValueChange={(v) => setForm({ ...form, role: v })}>
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="super_admin">Super Admin</SelectItem>
+                        <SelectItem value="admin">Admin</SelectItem>
+                        <SelectItem value="user">User</SelectItem>
+                      </SelectContent>
+                    </Select>
                   </div>
                 </div>
 

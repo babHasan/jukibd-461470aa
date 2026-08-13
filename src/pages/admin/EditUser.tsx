@@ -113,7 +113,7 @@ export default function EditUser() {
 
     // Update role: delete existing, insert new
     await supabase.from("user_roles").delete().eq("user_id", id);
-    await supabase.from("user_roles").insert({ user_id: id, role: currentRole as "admin" | "user" });
+    await supabase.from("user_roles").insert({ user_id: id, role: currentRole as "admin" | "user" | "super_admin" });
 
     // Update permissions: delete existing, insert new
     await supabase.from("user_permissions").delete().eq("user_id", id);
@@ -219,6 +219,7 @@ export default function EditUser() {
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
+                          <SelectItem value="super_admin">Super Admin</SelectItem>
                           <SelectItem value="admin">Admin</SelectItem>
                           <SelectItem value="user">User</SelectItem>
                         </SelectContent>

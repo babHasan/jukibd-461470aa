@@ -328,12 +328,21 @@ export default function UserList() {
                       </Badge>
                     </TableCell>
                     <TableCell>
-                      <div className="text-xs space-y-0.5">
-                        {user.permissions.length > 0
-                          ? user.permissions.map((p) => (
-                              <span key={p} className="block text-muted-foreground">{p}</span>
-                            ))
-                          : <span className="text-muted-foreground">—</span>}
+                      <div className="flex flex-col gap-1">
+                        <div className="flex flex-wrap gap-1">
+                          {user.roles.map((role) => (
+                            <Badge key={role} variant="outline" className="text-[10px] uppercase">
+                              {role.replace("_", " ")}
+                            </Badge>
+                          ))}
+                        </div>
+                        <div className="text-[10px] space-y-0.5">
+                          {user.permissions.length > 0
+                            ? user.permissions.map((p) => (
+                                <span key={p} className="block text-muted-foreground">{p}</span>
+                              ))
+                            : <span className="text-muted-foreground">—</span>}
+                        </div>
                       </div>
                     </TableCell>
                     <TableCell>
