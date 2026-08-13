@@ -206,7 +206,7 @@ export default function Customers() {
                 <TableHead>Email ID</TableHead>
                 <TableHead>Address</TableHead>
                 <TableHead>Remarks</TableHead>
-                {isAdmin && <TableHead className="w-20 text-right">Edit</TableHead>}
+                <TableHead className="w-20 text-right">Edit</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
