@@ -437,6 +437,11 @@ const AddJob = () => {
                 <Textarea value={remarks} onChange={(e) => setRemarks(e.target.value)} className="text-sm min-h-[60px]" />
               </div>
 
+              <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] items-start sm:items-center gap-1 sm:gap-2">
+                <Label className="text-left sm:text-right text-xs font-semibold">Estimated Cost (৳)</Label>
+                <Input type="number" value={estimatedCost} onChange={(e) => setEstimatedCost(e.target.value)} className="h-8 text-sm" />
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] items-center gap-1 sm:gap-2">
                 <div className="hidden sm:block" />
                 <Button onClick={handleAddJob} size="sm" className="w-full sm:w-fit bg-accent hover:bg-accent/90 text-accent-foreground">
@@ -465,13 +470,14 @@ const AddJob = () => {
                       <TableHead className="text-xs font-bold">DETAILS OF PROBLEM</TableHead>
                       <TableHead className="text-xs font-bold">REMARKS</TableHead>
                       <TableHead className="text-xs font-bold">JOB NUMBER</TableHead>
+                      <TableHead className="text-xs font-bold">COST</TableHead>
                       <TableHead className="text-xs font-bold">ACTION</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {addedJobs.length === 0 ? (
                       <TableRow>
-                        <TableCell colSpan={9} className="text-center text-muted-foreground text-xs py-8">
+                        <TableCell colSpan={10} className="text-center text-muted-foreground text-xs py-8">
                           No jobs added yet
                         </TableCell>
                       </TableRow>
@@ -486,6 +492,7 @@ const AddJob = () => {
                           <TableCell className="text-xs max-w-[120px] truncate">{job.detailsOfProblem}</TableCell>
                           <TableCell className="text-xs max-w-[100px] truncate">{job.remarks}</TableCell>
                           <TableCell className="text-xs">{job.jobNumber}</TableCell>
+                          <TableCell className="text-xs">৳{job.estimatedCost}</TableCell>
                           <TableCell>
                             <Button variant="destructive" size="icon" className="h-6 w-6" onClick={() => handleRemoveJob(job.id)}>
                               <Trash2 className="h-3 w-3" />
