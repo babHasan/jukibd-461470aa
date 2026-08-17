@@ -28,6 +28,7 @@ interface JobItem {
   detailsOfProblem: string;
   remarks: string;
   jobNumber: string;
+  estimatedCost: number;
 }
 
 const AddJob = () => {
@@ -46,6 +47,7 @@ const AddJob = () => {
   const [boardSerial, setBoardSerial] = useState("");
   const [detailsOfProblem, setDetailsOfProblem] = useState("");
   const [remarks, setRemarks] = useState("");
+  const [estimatedCost, setEstimatedCost] = useState("0");
 
   // Added jobs list - persist in sessionStorage
   const [addedJobs, setAddedJobs] = useState<JobItem[]>(() => {
@@ -161,6 +163,7 @@ const AddJob = () => {
       detailsOfProblem,
       remarks,
       jobNumber: autoJobNumber,
+      estimatedCost: parseFloat(estimatedCost) || 0,
     };
     setAddedJobs((prev) => [...prev, newJob]);
     // Only reset per-job unique fields, keep brand/model/board selection
@@ -168,6 +171,7 @@ const AddJob = () => {
     setBoardSerial("");
     setDetailsOfProblem("");
     setRemarks("");
+    setEstimatedCost("0");
     toast.success("Job added to list");
   }
 
@@ -278,6 +282,7 @@ const AddJob = () => {
         branch_id: selectedBranch || null,
         branch_name: branchObj ? branchObj.name : "",
         factory_challan_number: factoryChallanNumber,
+        estimated_cost: job.estimatedCost,
         job_date: date,
         status: "received",
         created_by: user?.id,
@@ -304,6 +309,7 @@ const AddJob = () => {
         // Send SMS once per submission (containing all jobs in the list)
         if (customerMobile && insertedJobs?.length) {
           const allJobNumbers = insertedJobs.map(j => j.job_number).join(", ");
+          const totalEstimatedCost = addedJobs.reduce((sum, j) => sum + (j.estimatedCost || 0), 0);
           
           try {
             await supabase.functions.invoke("send-sms", {
@@ -315,7 +321,7 @@ const AddJob = () => {
                 ticket_number: insertedJobs[0].job_number,
                 all_job_numbers: allJobNumbers,
                 issue: insertedJobs.length > 1 ? `${insertedJobs.length} items received` : insertedJobs[0].details_of_problem,
-                estimated_cost: 0,
+                estimated_cost: totalEstimatedCost,
                 trigger_status: "received",
               },
             });
@@ -431,6 +437,11 @@ const AddJob = () => {
                 <Textarea value={remarks} onChange={(e) => setRemarks(e.target.value)} className="text-sm min-h-[60px]" />
               </div>
 
+              <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] items-start sm:items-center gap-1 sm:gap-2">
+                <Label className="text-left sm:text-right text-xs font-semibold">Estimated Cost (৳)</Label>
+                <Input type="number" value={estimatedCost} onChange={(e) => setEstimatedCost(e.target.value)} className="h-8 text-sm" />
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] items-center gap-1 sm:gap-2">
                 <div className="hidden sm:block" />
                 <Button onClick={handleAddJob} size="sm" className="w-full sm:w-fit bg-accent hover:bg-accent/90 text-accent-foreground">
@@ -459,13 +470,14 @@ const AddJob = () => {
                       <TableHead className="text-xs font-bold">DETAILS OF PROBLEM</TableHead>
                       <TableHead className="text-xs font-bold">REMARKS</TableHead>
                       <TableHead className="text-xs font-bold">JOB NUMBER</TableHead>
+                      <TableHead className="text-xs font-bold">COST</TableHead>
                       <TableHead className="text-xs font-bold">ACTION</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {addedJobs.length === 0 ? (
                       <TableRow>
-                        <TableCell colSpan={9} className="text-center text-muted-foreground text-xs py-8">
+                        <TableCell colSpan={10} className="text-center text-muted-foreground text-xs py-8">
                           No jobs added yet
                         </TableCell>
                       </TableRow>
@@ -480,6 +492,7 @@ const AddJob = () => {
                           <TableCell className="text-xs max-w-[120px] truncate">{job.detailsOfProblem}</TableCell>
                           <TableCell className="text-xs max-w-[100px] truncate">{job.remarks}</TableCell>
                           <TableCell className="text-xs">{job.jobNumber}</TableCell>
+                          <TableCell className="text-xs">৳{job.estimatedCost}</TableCell>
                           <TableCell>
                             <Button variant="destructive" size="icon" className="h-6 w-6" onClick={() => handleRemoveJob(job.id)}>
                               <Trash2 className="h-3 w-3" />
@@ -508,6 +521,10 @@ const AddJob = () => {
                       <p><span className="font-semibold">Model:</span> {job.model}</p>
                       <p><span className="font-semibold">Board:</span> {job.board} {job.boardSerial && `(${job.boardSerial})`}</p>
                       {job.detailsOfProblem && <p className="text-muted-foreground line-clamp-2">{job.detailsOfProblem}</p>}
+                      <div className="flex justify-between items-center text-[10px] mt-1 text-accent-foreground/70">
+                        <span className="font-semibold">Est. Cost:</span>
+                        <span>৳{job.estimatedCost}</span>
+                      </div>
                     </div>
                   ))
                 )}
