@@ -521,6 +521,10 @@ const AddJob = () => {
                       <p><span className="font-semibold">Model:</span> {job.model}</p>
                       <p><span className="font-semibold">Board:</span> {job.board} {job.boardSerial && `(${job.boardSerial})`}</p>
                       {job.detailsOfProblem && <p className="text-muted-foreground line-clamp-2">{job.detailsOfProblem}</p>}
+                      <div className="flex justify-between items-center text-[10px] mt-1 text-accent-foreground/70">
+                        <span className="font-semibold">Est. Cost:</span>
+                        <span>৳{job.estimatedCost}</span>
+                      </div>
                     </div>
                   ))
                 )}
