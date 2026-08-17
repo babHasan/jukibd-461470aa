@@ -304,6 +304,7 @@ const AddJob = () => {
         // Send SMS once per submission (containing all jobs in the list)
         if (customerMobile && insertedJobs?.length) {
           const allJobNumbers = insertedJobs.map(j => j.job_number).join(", ");
+          const totalEstimatedCost = jobRows.reduce((sum, row) => sum + (Number(row.estimated_cost) || 0), 0);
           
           try {
             await supabase.functions.invoke("send-sms", {
@@ -315,7 +316,7 @@ const AddJob = () => {
                 ticket_number: insertedJobs[0].job_number,
                 all_job_numbers: allJobNumbers,
                 issue: insertedJobs.length > 1 ? `${insertedJobs.length} items received` : insertedJobs[0].details_of_problem,
-                estimated_cost: 0,
+                estimated_cost: totalEstimatedCost,
                 trigger_status: "received",
               },
             });
