@@ -101,6 +101,16 @@ export function CompletionWizard({ open, onOpenChange, jobs, onCompleted }: Comp
         // Use the first job of this customer for brand/problem context if needed, 
         // but consolidate all numbers for this specific submission
         const job = validJobs.find(j => j.customer_id === customerId)!;
+        
+        // Find if this customer has any job in this selection with a service charge
+        const customerJobsInSelection = validJobs.filter(j => j.customer_id === customerId);
+        const totalEstimatedCost = customerJobsInSelection.reduce((sum, j) => {
+          const entry = entries[j.id];
+          if (entry && entry.checked && entry.chargeType === "Normal") {
+            return sum + (entry.amount || 0);
+          }
+          return sum;
+        }, 0);
 
         await supabase.functions.invoke("send-sms", {
           body: {
@@ -111,7 +121,7 @@ export function CompletionWizard({ open, onOpenChange, jobs, onCompleted }: Comp
             ticket_number: job.job_number, // Fallback
             all_job_numbers: allJobNumbers, // Consolidated
             issue: job.details_of_problem || "",
-            estimated_cost: 0,
+            estimated_cost: totalEstimatedCost,
             trigger_status: "completed",
           },
         });
