@@ -28,6 +28,7 @@ interface JobItem {
   detailsOfProblem: string;
   remarks: string;
   jobNumber: string;
+  estimatedCost: number;
 }
 
 const AddJob = () => {
@@ -46,6 +47,7 @@ const AddJob = () => {
   const [boardSerial, setBoardSerial] = useState("");
   const [detailsOfProblem, setDetailsOfProblem] = useState("");
   const [remarks, setRemarks] = useState("");
+  const [estimatedCost, setEstimatedCost] = useState("0");
 
   // Added jobs list - persist in sessionStorage
   const [addedJobs, setAddedJobs] = useState<JobItem[]>(() => {
@@ -161,6 +163,7 @@ const AddJob = () => {
       detailsOfProblem,
       remarks,
       jobNumber: autoJobNumber,
+      estimatedCost: parseFloat(estimatedCost) || 0,
     };
     setAddedJobs((prev) => [...prev, newJob]);
     // Only reset per-job unique fields, keep brand/model/board selection
@@ -168,6 +171,7 @@ const AddJob = () => {
     setBoardSerial("");
     setDetailsOfProblem("");
     setRemarks("");
+    setEstimatedCost("0");
     toast.success("Job added to list");
   }
 
@@ -278,6 +282,7 @@ const AddJob = () => {
         branch_id: selectedBranch || null,
         branch_name: branchObj ? branchObj.name : "",
         factory_challan_number: factoryChallanNumber,
+        estimated_cost: job.estimatedCost,
         job_date: date,
         status: "received",
         created_by: user?.id,
@@ -304,7 +309,7 @@ const AddJob = () => {
         // Send SMS once per submission (containing all jobs in the list)
         if (customerMobile && insertedJobs?.length) {
           const allJobNumbers = insertedJobs.map(j => j.job_number).join(", ");
-          const totalEstimatedCost = jobRows.reduce((sum, row) => sum + (Number(row.estimated_cost) || 0), 0);
+          const totalEstimatedCost = addedJobs.reduce((sum, j) => sum + (j.estimatedCost || 0), 0);
           
           try {
             await supabase.functions.invoke("send-sms", {
