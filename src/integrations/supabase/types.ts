@@ -578,7 +578,6 @@ export type Database = {
           delivery_date: string | null
           details_of_problem: string
           discount: number | null
-          estimated_cost: number | null
           factory_challan_number: string
           id: string
           job_date: string
@@ -612,7 +611,6 @@ export type Database = {
           delivery_date?: string | null
           details_of_problem?: string
           discount?: number | null
-          estimated_cost?: number | null
           factory_challan_number?: string
           id?: string
           job_date?: string
@@ -646,7 +644,6 @@ export type Database = {
           delivery_date?: string | null
           details_of_problem?: string
           discount?: number | null
-          estimated_cost?: number | null
           factory_challan_number?: string
           id?: string
           job_date?: string

@@ -98,15 +98,9 @@ export function CompletionWizard({ open, onOpenChange, jobs, onCompleted }: Comp
 
         if (!client?.contact_number) continue;
 
-        const customerJobs = validJobs.filter(j => j.customer_id === customerId);
-        const job = customerJobs[0];
-        
-        // Sum costs for this customer's selected jobs
-        const totalEstimatedCost = customerJobs.reduce((sum, j) => {
-          const entry = entries[j.id];
-          if (!entry || entry.chargeType === "FOC" || entry.chargeType === "Damage") return sum;
-          return sum + (entry.amount || 0);
-        }, 0);
+        // Use the first job of this customer for brand/problem context if needed, 
+        // but consolidate all numbers for this specific submission
+        const job = validJobs.find(j => j.customer_id === customerId)!;
 
         await supabase.functions.invoke("send-sms", {
           body: {
@@ -117,7 +111,7 @@ export function CompletionWizard({ open, onOpenChange, jobs, onCompleted }: Comp
             ticket_number: job.job_number, // Fallback
             all_job_numbers: allJobNumbers, // Consolidated
             issue: job.details_of_problem || "",
-            estimated_cost: totalEstimatedCost,
+            estimated_cost: 0,
             trigger_status: "completed",
           },
         });

@@ -154,11 +154,7 @@ export function DeliveryWizard({ open, onOpenChange, jobs, onCompleted }: Delive
         if (!client?.contact_number) continue;
 
         // Use the first job of this customer for context
-        const customerJobs = validJobs.filter(j => j.customer_id === customerId);
-        const job = customerJobs[0];
-
-        // Sum service charges for this customer's selected jobs
-        const totalServiceCharge = customerJobs.reduce((sum, j) => sum + (j.service_charge || 0), 0);
+        const job = validJobs.find(j => j.customer_id === customerId)!;
 
         await supabase.functions.invoke("send-sms", {
           body: {
@@ -169,7 +165,7 @@ export function DeliveryWizard({ open, onOpenChange, jobs, onCompleted }: Delive
             ticket_number: job.job_number, // Fallback
             all_job_numbers: allJobNumbers, // Consolidated
             issue: job.details_of_problem || "",
-            estimated_cost: totalServiceCharge,
+            estimated_cost: job.service_charge || 0,
             trigger_status: "picked-up",
           },
         });
