@@ -409,7 +409,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
       </aside>
 
       <div className="flex flex-1 flex-col overflow-hidden">
-        <header className="flex h-14 shrink-0 items-center justify-between border-b bg-card px-4 shadow-sm">
+        <header className="relative flex h-14 shrink-0 items-center justify-between border-b bg-card px-4 shadow-sm">
           <div className="flex items-center gap-3">
             <button
               className="lg:hidden rounded-md p-1.5 text-muted-foreground hover:text-foreground"
@@ -419,14 +419,15 @@ export function AppLayout({ children }: { children: ReactNode }) {
             </button>
             <h1 className="text-base font-semibold text-foreground flex items-center gap-2">
               {currentLabel}
-              {(currentLabel === "DASHBOARD" || currentLabel === "RepairDesk" || location.pathname === "/" || location.pathname === "") && (
-                <div className="flex items-center gap-2">
-                  <SmsBalanceBadge />
-                </div>
-              )}
             </h1>
           </div>
+          <div className="pointer-events-none absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 sm:block">
+            <div className="pointer-events-auto">
+              <SmsBalanceBadge />
+            </div>
+          </div>
           <div className="flex items-center gap-2 sm:gap-3">
+
             <Link to="/add-job" className="gap-1.5 sm:gap-2 bg-accent text-accent-foreground hover:bg-accent/90 inline-flex items-center justify-center rounded-md text-xs sm:text-sm font-medium h-8 sm:h-10 px-2.5 sm:px-4 py-1.5 sm:py-2">
               <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               <span className="hidden xs:inline">Add Job</span>
