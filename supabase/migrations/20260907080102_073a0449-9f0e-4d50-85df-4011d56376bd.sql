@@ -1,0 +1,3 @@
+CREATE POLICY "Admin module can read all profiles" ON public.profiles FOR SELECT TO authenticated USING (public.has_module_permission(auth.uid(), 'Admin'));
+CREATE POLICY "Admin module can read all roles" ON public.user_roles FOR SELECT TO authenticated USING (public.has_module_permission(auth.uid(), 'Admin'));
+CREATE POLICY "Admin module can read all permissions" ON public.user_permissions FOR SELECT TO authenticated USING (public.has_module_permission(auth.uid(), 'Admin'));
