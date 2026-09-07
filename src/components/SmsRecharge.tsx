@@ -8,7 +8,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { toast } from "sonner";
 import { Wallet, Plus, ExternalLink, Trash2 } from "lucide-react";
 
-export const RECHARGE_PORTAL_URL = "https://login.bulksmsbd.net/recharge";
+export const RECHARGE_PORTAL_URL = "https://bulksmsbd.net/bkash/newindex";
 export const SMS_RATE = 0.33;
 
 interface Recharge {
