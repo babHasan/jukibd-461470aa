@@ -3,63 +3,73 @@ import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { MessageSquare, Loader2, Plus } from "lucide-react";
 
+const CACHE_KEY = "sms_balance_cache";
+
 export function SmsBalanceBadge() {
-  const [balance, setBalance] = useState<number | null>(null);
+  const [balance, setBalance] = useState<number | null>(() => {
+    const c = typeof window !== "undefined" ? localStorage.getItem(CACHE_KEY) : null;
+    return c ? Number(c) : null;
+  });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
-  async function load() {
+  async function load(retry = 0): Promise<void> {
     setLoading(true);
-    setError(false);
     try {
       let { data: { session } } = await supabase.auth.getSession();
       if (!session) {
         const refreshed = await supabase.auth.refreshSession();
         session = refreshed.data.session;
       }
-      if (!session) {
-        setError(true);
-        setLoading(false);
-        return;
-      }
-
-      let lastErr: unknown = null;
-      for (let attempt = 0; attempt < 2; attempt++) {
-        const { data, error: invokeError } = await supabase.functions.invoke("sms-balance", {
-          body: {},
-          headers: { Authorization: `Bearer ${session.access_token}` },
-        });
-        if (!invokeError && !data?.error && data?.balance != null) {
-          setBalance(Number(data.balance));
-          setLoading(false);
-          return;
+      if (session) {
+        let lastErr: unknown = null;
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const { data, error: invokeError } = await supabase.functions.invoke("sms-balance", {
+            body: {},
+            headers: { Authorization: `Bearer ${session.access_token}` },
+          });
+          if (!invokeError && !data?.error && data?.balance != null) {
+            setBalance(Number(data.balance));
+            localStorage.setItem(CACHE_KEY, String(Number(data.balance)));
+            setError(false);
+            setLoading(false);
+            return;
+          }
+          lastErr = invokeError || data?.error;
+          if (attempt === 0) {
+            const refreshed = await supabase.auth.refreshSession();
+            if (refreshed.data.session) session = refreshed.data.session;
+          }
         }
-        lastErr = invokeError || data?.error;
-        if (attempt === 0) {
-          const refreshed = await supabase.auth.refreshSession();
-          if (refreshed.data.session) session = refreshed.data.session;
-        }
+        console.error("SMS balance error:", lastErr);
       }
-      console.error("SMS balance error:", lastErr);
-      setError(true);
     } catch (err) {
       console.error("SMS balance fetch failed:", err);
-      setError(true);
     }
     setLoading(false);
+    // Transient failures (cold start / expired token / network) — retry a few times
+    if (retry < 3) {
+      setTimeout(() => load(retry + 1), 3000 * (retry + 1));
+    } else {
+      setError(true);
+    }
   }
 
   useEffect(() => {
     load();
-    const id = setInterval(load, 60 * 1000);
+    const id = setInterval(() => load(), 60 * 1000);
+    const onFocus = () => load();
+    window.addEventListener("focus", onFocus);
     const { data: sub } = supabase.auth.onAuthStateChange((event) => {
       if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") load();
     });
     return () => {
       clearInterval(id);
+      window.removeEventListener("focus", onFocus);
       sub.subscription.unsubscribe();
     };
   }, []);
+
 
 
   const low = balance !== null && balance < 50;
