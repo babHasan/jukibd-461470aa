@@ -91,7 +91,7 @@ export function SmsBalanceBadge() {
         <Plus className="h-3.5 w-3.5" />
       </Link>
       <button
-        onClick={load}
+        onClick={() => load()}
         title="SMS ব্যালেন্স (রিফ্রেশ করতে ক্লিক করুন)"
         className={`inline-flex items-center gap-1.5 rounded-r-md border px-2.5 h-7 text-[10px] sm:text-xs font-medium transition-colors cursor-pointer ${
           low
