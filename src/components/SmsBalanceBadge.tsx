@@ -12,25 +12,36 @@ export function SmsBalanceBadge() {
     setLoading(true);
     setError(false);
     try {
-      const { data: { session } } = await supabase.auth.getSession();
+      let { data: { session } } = await supabase.auth.getSession();
       if (!session) {
-        console.warn("No active session found when loading SMS balance");
+        const refreshed = await supabase.auth.refreshSession();
+        session = refreshed.data.session;
+      }
+      if (!session) {
+        setError(true);
         setLoading(false);
         return;
       }
 
-      const { data, error: invokeError } = await supabase.functions.invoke("sms-balance", {
-        headers: {
-          Authorization: `Bearer ${session.access_token}`
+      let lastErr: unknown = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const { data, error: invokeError } = await supabase.functions.invoke("sms-balance", {
+          body: {},
+          headers: { Authorization: `Bearer ${session.access_token}` },
+        });
+        if (!invokeError && !data?.error && data?.balance != null) {
+          setBalance(Number(data.balance));
+          setLoading(false);
+          return;
         }
-      });
-
-      if (invokeError || data?.error || data?.balance === undefined) {
-        console.error("SMS balance error:", invokeError || data?.error);
-        setError(true);
-      } else {
-        setBalance(data.balance !== null ? Number(data.balance) : 0);
+        lastErr = invokeError || data?.error;
+        if (attempt === 0) {
+          const refreshed = await supabase.auth.refreshSession();
+          if (refreshed.data.session) session = refreshed.data.session;
+        }
       }
+      console.error("SMS balance error:", lastErr);
+      setError(true);
     } catch (err) {
       console.error("SMS balance fetch failed:", err);
       setError(true);
@@ -41,8 +52,15 @@ export function SmsBalanceBadge() {
   useEffect(() => {
     load();
     const id = setInterval(load, 60 * 1000);
-    return () => clearInterval(id);
+    const { data: sub } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") load();
+    });
+    return () => {
+      clearInterval(id);
+      sub.subscription.unsubscribe();
+    };
   }, []);
+
 
   const low = balance !== null && balance < 50;
   const perSmsPrice = 0.33;
