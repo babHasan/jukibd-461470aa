@@ -24,6 +24,7 @@ export type Database = {
           name: string
           remarks: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deleted_at?: string | null
@@ -57,6 +58,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string
           created_at?: string
@@ -92,6 +94,7 @@ export type Database = {
           name: string
           remarks: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deleted_at?: string | null
@@ -123,6 +126,7 @@ export type Database = {
           is_active: boolean
           parent_id: string | null
         }
+        ComputedFields: never
         Insert: {
           account_code?: string
           account_name: string
@@ -172,6 +176,7 @@ export type Database = {
           remarks: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string
           client_name: string
@@ -216,6 +221,7 @@ export type Database = {
           updated_at: string
           website: string
         }
+        ComputedFields: never
         Insert: {
           address?: string
           company_name?: string
@@ -254,6 +260,7 @@ export type Database = {
           job_number: string
           rating: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_name?: string
@@ -291,6 +298,7 @@ export type Database = {
           name: string
           remarks: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deleted_at?: string | null
@@ -326,6 +334,7 @@ export type Database = {
           service_provider_memo: string
           tr_no: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           category_id?: string | null
@@ -375,6 +384,7 @@ export type Database = {
           is_active: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           id?: string
@@ -398,6 +408,7 @@ export type Database = {
           name: string
           remarks: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deleted_at?: string | null
@@ -430,6 +441,7 @@ export type Database = {
           remarks: string
           tr_no: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           category_id?: string | null
@@ -484,6 +496,7 @@ export type Database = {
           unit_price: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           brand?: string
           category?: string
@@ -532,6 +545,7 @@ export type Database = {
           visible_in_delivery: boolean
           visible_in_receive: boolean
         }
+        ComputedFields: never
         Insert: {
           alignment?: string
           column_key: string
@@ -591,6 +605,7 @@ export type Database = {
           service_charge: number | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           board_name?: string
           board_serial?: string
@@ -685,6 +700,7 @@ export type Database = {
           name: string
           remarks: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deleted_at?: string | null
@@ -712,6 +728,7 @@ export type Database = {
           message_text: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           font_color?: string
           font_size?: number
@@ -744,6 +761,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string
           created_at?: string
@@ -779,6 +797,7 @@ export type Database = {
           sender_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           api_key?: string
           id?: string
@@ -804,6 +823,7 @@ export type Database = {
           status: string
           trigger_status: string
         }
+        ComputedFields: never
         Insert: {
           api_response?: Json | null
           created_at?: string
@@ -840,6 +860,7 @@ export type Database = {
           sms_count: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string
@@ -877,6 +898,7 @@ export type Database = {
           trigger_status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -911,6 +933,7 @@ export type Database = {
           table_header_font_color: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           menu_font_color?: string
@@ -952,6 +975,7 @@ export type Database = {
           user_id: string
           user_name: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -976,6 +1000,7 @@ export type Database = {
           module: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           module: string
@@ -994,6 +1019,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -1022,6 +1048,7 @@ export type Database = {
           warranty_start_date: string
           warranty_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_name?: string
@@ -1080,7 +1107,7 @@ export type Database = {
       }
       is_super_admin: { Args: { _user_id: string }; Returns: boolean }
       list_deleted_rows: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           data: Json
           deleted_at: string

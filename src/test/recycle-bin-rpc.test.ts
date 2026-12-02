@@ -15,7 +15,7 @@ function latestListDeletedRowsMigration(): string {
     .sort();
   for (let i = files.length - 1; i >= 0; i--) {
     const sql = readFileSync(join(dir, files[i]), "utf8");
-    if (/FUNCTION\s+public\.list_deleted_rows/i.test(sql)) return sql;
+    if (/CREATE\s+(?:OR\s+REPLACE\s+)?FUNCTION\s+public\.list_deleted_rows/i.test(sql)) return sql;
   }
   throw new Error("No migration defines public.list_deleted_rows");
 }

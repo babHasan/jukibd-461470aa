@@ -15,6 +15,13 @@
       "when": 1796014069820,
       "tag": "0001_recycle_bin_static_sql",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796186790506,
+      "tag": "0002_restrict_reference_reads_to_staff_permissions",
+      "breakpoints": true
     }
   ]
 }
