@@ -40,7 +40,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSession(session);
       setUser(session?.user ?? null);
       if (session?.user) {
-        setTimeout(() => fetchRoleAndPermissions(session.user.id), 0);
+        setTimeout(() => fetchRoleAndPermissions(session.user.id).finally(() => setLoading(false)), 0);
         // Log sign-in event
         if (event === "SIGNED_IN") {
           supabase.from("profiles").select("name").eq("id", session.user.id).single().then(({ data }) => {
@@ -55,17 +55,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setIsAdmin(false);
         setIsSuperAdmin(false);
         setPermissions([]);
+        setLoading(false);
       }
-      setLoading(false);
     });
 
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
       setUser(session?.user ?? null);
       if (session?.user) {
-        fetchRoleAndPermissions(session.user.id);
+        fetchRoleAndPermissions(session.user.id).finally(() => setLoading(false));
+      } else {
+        setLoading(false);
       }
-      setLoading(false);
     });
 
     return () => subscription.unsubscribe();
