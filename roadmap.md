@@ -7,5 +7,6 @@
 - [x] Run backend and central-flow screen checks, inspect both archives, and save the downloads to Files.
 - [x] Include 32,411 current records in a separate private JSON/MySQL migration archive; exclude credentials and uploaded file contents.
 - [x] Resolve three automatic security findings using both assigned-staff and matching-module checks, with administrator access.
+- [x] Rebuild the jobs/Recycle Bin MySQL import without fields absent from the base Laravel installation and validate a safe re-import.
 
 Deployment acceptance remains with the hosting owner: install dependencies, compile the frontend, reset migrated passwords, transfer uploaded files, and validate the remaining report/payment variations using the included checklist.
