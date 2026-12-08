@@ -1094,6 +1094,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_submit_feedback: {
+        Args: { _job_id: string; _job_number: string }
+        Returns: boolean
+      }
       has_module_permission: {
         Args: { _module: string; _user_id: string }
         Returns: boolean
